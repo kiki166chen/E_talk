@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拍照／上傳自動產生英文朗讀與口說練習網站</title>
+    <style>
+        /* ===== 基礎色彩與圓角系統：清爽可愛淺天空藍教育風 ===== */
+        :root {
+            --sky-top: #dff2ff;
+            --sky-mid: #f0f9ff;
+            --sky-bottom: #f8fafc;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-soft: #e0f2fe;
+            --mint: #10b981;
+            --mint-dark: #059669;
+            --mint-soft: #d1fae5;
+            --mint-border: #6ee7b7;
+            --amber: #f59e0b;
+            --amber-dark: #b45309;
+            --amber-soft: #fef3c7;
+            --amber-border: #fde68a;
+            --coral: #ef4444;
+            --coral-dark: #dc2626;
+            --coral-soft: #fee2e2;
+            --text-dark: #0f172a;
+            --text-mid: #334155;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --card-border: #bae6fd;
+            --radius-xl: 24px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+            --shadow-sm: 0 2px 10px rgba(2, 132, 199, 0.08);
+            --shadow-md: 0 10px 26px rgba(2, 132, 199, 0.14);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-bottom) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ===== 頂部導覽列 ===== */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--card-border);
+            padding: 10px 14px;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .brand-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.88rem;
+            font-weight: 800;
+            background: #f1f5f9;
+            color: var(--text-mid);
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+        }
+
+        .nav-tab:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 18px 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ===== 按鈕與表單 ===== */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        button:active { transform: scale(0.97); }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 15px;
+            min-height: 40px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .btn-sm { padding: 6px 11px; min-height: 34px; font-size: 0.82rem; border-radius: 10px; }
+        .btn-lg { padding: 12px 20px; min-height: 48px; font-size: 0.98rem; border-radius: 16px; }
+
+        .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-mint { background: var(--mint); color: #ffffff; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28); }
+        .btn-mint:hover { background: var(--mint-dark); }
+        .btn-amber { background: var(--amber); color: #ffffff; box-shadow: 0 3px 10px rgba(245, 158, 11, 0.26); }
+        .btn-amber:hover { background: var(--amber-dark); }
+        .btn-danger { background: var(--coral); color: #ffffff; box-shadow: 0 3px 10px rgba(239, 68, 68, 0.25); }
+        .btn-danger:hover { background: var(--coral-dark); }
+        .btn-outline { background: #ffffff; color: var(--text-mid); border: 1.5px solid #cbd5e1; }
+        .btn-outline:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .btn-sky-soft { background: var(--primary-soft); color: var(--primary-dark); border: 1.5px solid #7dd3fc; }
+        .btn-sky-soft:hover { background: #bae6fd; }
+
+        .btn-chip {
+            padding: 6px 11px;
+            min-height: 34px;
+            border-radius: 10px;
+            font-size: 0.83rem;
+            font-weight: 800;
+            background: #ffffff;
+            color: var(--text-mid);
+            border: 1.5px solid #cbd5e1;
+        }
+        .btn-chip.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 11px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+        }
+
+        /* ===== 通用卡片與 Hero ===== */
+        .panel {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+            color: #ffffff;
+            border-radius: var(--radius-xl);
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-text { flex: 1; min-width: 0; }
+        .hero-title { margin: 0; font-size: 1.62rem; font-weight: 900; line-height: 1.28; }
+        .hero-desc { margin: 8px 0 0; font-size: 0.95rem; color: rgba(255, 255, 255, 0.95); font-weight: 600; }
+        .hero-badges { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+        .badge-white {
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 0.86rem;
+            padding: 5px 13px;
+            border-radius: var(--radius-pill);
+        }
+        .badge-glass {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .hero-svg-wrap {
+            width: 108px;
+            height: 108px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== 摺疊設定區 ===== */
+        .collapsible-bar {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--text-mid);
+            font-size: 0.9rem;
+        }
+        .collapsible-body {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-top: none;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            padding: 12px 14px;
+            margin-top: -6px;
+        }
+
+        /* ===== 上傳區 ===== */
+        .dropzone {
+            border: 3px dashed #7dd3fc;
+            background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+            border-radius: var(--radius-lg);
+            padding: 26px 18px;
+            text-align: center;
+            transition: all 0.18s ease;
+        }
+        .dropzone.dragover {
+            border-color: var(--primary);
+            background: #e0f2fe;
+            transform: scale(1.01);
+        }
+        .dropzone-icon { font-size: 2.5rem; margin-bottom: 6px; }
+        .dropzone-title { margin: 0; font-size: 1.15rem; font-weight: 800; }
+        .dropzone-sub { margin: 6px 0 16px; font-size: 0.88rem; color: var(--text-muted); }
+        .upload-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.15fr);
+            gap: 18px;
+            align-items: start;
+            margin-top: 18px;
+        }
+        .preview-img-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            display: block;
+            margin: 0 auto 10px;
+        }
+        .preview-img-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+        .settings-card { display: flex; flex-direction: column; gap: 12px; }
+        .field-row { display: flex; flex-direction: column; gap: 5px; }
+        .field-label { font-size: 0.86rem; font-weight: 800; color: var(--text-mid); }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+        .checkbox-label input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+        .loading-box {
+            background: #f0f9ff;
+            border: 2px solid #7dd3fc;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 5px solid #bae6fd;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-step-text { font-size: 0.98rem; font-weight: 800; color: var(--primary-dark); }
+
+        .notice-error {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            color: #991b1b;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .helper-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .helper-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: space-between;
+        }
+        .helper-card h3 { margin: 0; font-size: 1rem; }
+        .helper-card p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+
+        /* 歷史清單 */
+        .history-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+        .history-item {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .history-info { display: flex; flex-direction: column; gap: 3px; min-width: 180px; }
+        .history-title { font-weight: 800; font-size: 0.96rem; }
+        .history-meta { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+        .history-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        /* ===== 畫面 B：練習網站 ===== */
+        .export-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .export-hint {
+            width: 100%;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 7px 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .progress-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .progress-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .goal-pill {
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: var(--amber-soft);
+            color: #92400e;
+            border: 1px solid var(--amber-border);
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+        }
+        .count-pill {
+            font-size: 0.86rem;
+            font-weight: 800;
+            background: var(--mint-soft);
+            color: #065f46;
+            border: 1px solid var(--mint-border);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+        }
+        .overall-bar-track {
+            width: 100%;
+            height: 16px;
+            background: #e2e8f0;
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+        .overall-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8 0%, #10b981 100%);
+            border-radius: var(--radius-pill);
+            transition: width 0.45s ease;
+        }
+        .all-passed-banner {
+            margin-top: 12px;
+            background: linear-gradient(135deg, #fef3c7 0%, #d1fae5 55%, #e0f2fe 100%);
+            border: 2px solid #fbbf24;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            text-align: center;
+            font-weight: 900;
+            color: #065f46;
+            font-size: 1rem;
+        }
+
+        .controls-grid { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 6px 10px;
+            border-radius: var(--radius-md);
+        }
+        .control-label { font-size: 0.8rem; font-weight: 800; color: var(--primary-dark); }
+
+        #sentences-container { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+        .sentence-card {
+            background: #ffffff;
+            border: 2px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .sentence-card.is-playing {
+            border-color: var(--primary);
+            background: #f8fcff;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.24), var(--shadow-md);
+        }
+        .sentence-card.is-recording {
+            border-color: var(--coral);
+            background: #fffafb;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16), var(--shadow-md);
+        }
+        .sentence-card.is-passed { border-color: var(--mint-border); }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .card-top-left { display: flex; align-items: center; gap: 10px; }
+        .num-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-weight: 900;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #7dd3fc;
+            flex-shrink: 0;
+        }
+        .sentence-card.is-passed .num-badge {
+            background: var(--mint);
+            color: #ffffff;
+            border-color: var(--mint);
+        }
+        .status-badge {
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: var(--text-muted);
+        }
+        .status-badge.passed { background: var(--mint-soft); color: #065f46; border-color: var(--mint-border); }
+        .status-badge.trying { background: var(--amber-soft); color: #92400e; border-color: var(--amber-border); }
+        .best-score-text { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+
+        .sentence-en { margin: 0; font-size: 1.32rem; font-weight: 800; color: var(--text-dark); line-height: 1.42; word-break: break-word; }
+        .sentence-zh { margin: 8px 0 0; font-size: 1.02rem; font-weight: 600; color: var(--text-mid); line-height: 1.45; }
+        .sentence-note {
+            margin-top: 10px;
+            background: #fef9c3;
+            border: 1px solid #fde047;
+            color: #854d0e;
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .card-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .btn-speak-student {
+            margin-left: auto;
+            background: var(--mint);
+            color: #ffffff;
+            padding: 9px 18px;
+            min-height: 42px;
+            font-size: 0.92rem;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+        }
+        .btn-speak-student:hover { background: var(--mint-dark); }
+        .btn-speak-student.recording { background: var(--coral); box-shadow: 0 3px 10px rgba(239, 68, 68, 0.35); }
+
+        .wave-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+        .wave-bar { width: 3px; height: 6px; background: currentColor; border-radius: 2px; animation: waveBounce 0.7s ease-in-out infinite; }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes waveBounce { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+
+        .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #ffffff; display: inline-block; animation: recPulse 1s ease-in-out infinite; }
+        @keyframes recPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.55; } }
+
+        .recording-live-box {
+            margin-top: 12px;
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            color: #991b1b;
+        }
+        .live-transcript {
+            margin-top: 4px;
+            font-size: 0.85rem;
+            color: #475569;
+            background: #ffffff;
+            border: 1px solid #fee2e2;
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+
+        /* 結果與回饋區 */
+        .feedback-box {
+            margin-top: 14px;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            border: 2px solid var(--amber-border);
+            background: #fffbeb;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .feedback-box.passed { border-color: var(--mint-border); background: #ecfdf5; }
+        .feedback-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .score-big { font-size: 1.55rem; font-weight: 900; color: var(--amber-dark); }
+        .feedback-box.passed .score-big { color: var(--mint-dark); }
+        .mode-tag {
+            font-size: 0.74rem;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text-mid);
+            border: 1px solid #cbd5e1;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+        }
+        .score-tag {
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--amber-soft);
+            color: #92400e;
+            border: 1px solid var(--amber-border);
+        }
+        .feedback-box.passed .score-tag { background: var(--mint-soft); color: #065f46; border-color: var(--mint-border); }
+
+        .score-track { position: relative; width: 100%; height: 14px; background: #e2e8f0; border-radius: var(--radius-pill); overflow: hidden; }
+        .score-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 100%); transition: width 0.5s ease; }
+        .feedback-box.passed .score-fill { background: linear-gradient(90deg, #34d399 0%, #059669 100%); }
+        .pass-line-mark { position: absolute; top: 0; bottom: 0; width: 3px; background: #ef4444; z-index: 2; }
+        .score-track-labels { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+
+        .feedback-message { margin: 0; font-size: 0.94rem; font-weight: 800; color: var(--text-dark); }
+        .feedback-tip { margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--text-mid); background: rgba(255, 255, 255, 0.78); padding: 7px 10px; border-radius: 10px; }
+
+        .word-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .word-chip { padding: 3px 9px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; border: 1px solid transparent; }
+        .word-chip.matched { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+        .word-chip.close { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+        .word-chip.missing { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+
+        .transcript-line { font-size: 0.82rem; color: var(--text-muted); background: rgba(255, 255, 255, 0.82); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.25); }
+        .audio-playback { width: 100%; height: 36px; }
+
+        .self-check-box {
+            background: #ffffff;
+            border: 1.5px dashed #7dd3fc;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .star-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        .star-btn {
+            background: #f1f5f9;
+            color: #94a3b8;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 5px 10px;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+        .star-btn.active { background: #fef3c7; color: #d97706; border-color: #fbbf24; }
+        .slider-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .slider-row input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--primary); }
+
+        .feedback-footer { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+        /* ===== Modal 通用系統 ===== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.52);
+            z-index: 80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--card-border);
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+        }
+        .modal-card-sm { max-width: 440px; }
+        .modal-header {
+            padding: 14px 18px;
+            background: var(--sky-mid);
+            border-bottom: 1.5px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .modal-header h2 { margin: 0; font-size: 1.12rem; color: var(--primary-dark); }
+        .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .modal-footer { padding: 12px 18px; background: #f8fafc; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+        .camera-video { width: 100%; border-radius: 12px; background: #000000; display: block; }
+        .editor-meta-grid { display: grid; grid-template-columns: 1.5fr 1fr 0.7fr 0.9fr; gap: 10px; }
+        .editor-sentence-item { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .editor-sentence-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; color: var(--primary-dark); }
+
+        /* ===== Canvas 彩帶與 Toast ===== */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 110;
+        }
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 120;
+            max-width: 92vw;
+            text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 720px) {
+            .preview-grid, .helper-grid, .editor-meta-grid { grid-template-columns: 1fr; }
+            .hero { flex-direction: column; text-align: center; padding: 18px 16px; }
+            .hero-badges { justify-content: center; }
+            .hero-title { font-size: 1.38rem; }
+            .btn-speak-student { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 頂部雙模式導覽列 -->
+    <nav class="top-nav" aria-label="主導覽列">
+        <div class="nav-inner">
+            <div class="brand">
+                <span class="brand-icon">✨</span>
+                <span>英文朗讀練習網站產生器</span>
+            </div>
+            <div class="nav-tabs">
+                <button id="nav-generator-btn" type="button" class="nav-tab active">📸 拍照／上傳產生器</button>
+                <button id="nav-practice-btn" type="button" class="nav-tab" disabled>🎧 互動練習網站</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- =======================================================
+             畫面 A：拍照／上傳自動產生器（首頁）
+             ======================================================= -->
+        <section id="view-generator" aria-label="拍照或上傳自動產生練習網站">
+            <div class="hero">
+                <div class="hero-text">
+                    <h1 class="hero-title">拍一張照片，自動做出英文口說網站</h1>
+                    <p class="hero-desc">上傳學習單、手寫筆記或課本照片，自動整理中英對照、校訂拼字文法，並產生可朗讀、可錄音評分、可下載離線分享的獨立網站！</p>
+                    <div class="hero-badges">
+                        <span class="badge-white">零外部依賴 · 開啟即用</span>
+                        <span class="badge-glass">支援下載單一 .html 傳給學生</span>
+                    </div>
+                </div>
+                <div class="hero-svg-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" width="104" height="104" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="54" fill="rgba(255,255,255,0.22)"/>
+                        <rect x="20" y="42" width="66" height="46" rx="12" fill="#ffffff"/>
+                        <rect x="34" y="34" width="22" height="10" rx="4" fill="#e0f2fe"/>
+                        <circle cx="53" cy="65" r="15" fill="#0284c7"/>
+                        <circle cx="53" cy="65" r="9" fill="#38bdf8"/>
+                        <circle cx="49" cy="61" r="3" fill="#ffffff"/>
+                        <circle cx="76" cy="52" r="4" fill="#fde047"/>
+                        <line x1="74" y1="88" x2="100" y2="30" stroke="#fde047" stroke-width="6" stroke-linecap="round"/>
+                        <polygon points="100,14 103,24 113,27 103,30 100,40 97,30 87,27 97,24" fill="#ffffff"/>
+                        <circle cx="80" cy="22" r="4" fill="#fef08a"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 選填：自訂 Gemini API Key 摺疊設定 -->
+            <div style="margin-top:14px;">
+                <div id="api-key-toggle" class="collapsible-bar" role="button" tabindex="0" aria-expanded="false">
+                    <span>🔑 選填：自訂 Gemini API Key（外部瀏覽器或進階 AI 辨識用）</span>
+                    <span id="api-key-status" style="font-size:0.8rem;color:var(--primary-dark);">目前：使用環境預設 ▼</span>
+                </div>
+                <div id="api-key-body" class="collapsible-body hidden">
+                    <p style="margin:0 0 8px;font-size:0.83rem;color:var(--text-muted);">
+                        在支援自動注入金鑰的預覽環境可留白；若於外部瀏覽器開啟或需自行提供金鑰，請在此填入（僅存於您的瀏覽器本機，下載的獨立網站不會包含金鑰）。
+                    </p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <input id="api-key-input" type="password" placeholder="貼上 AIza... 開頭的 Gemini API Key" style="flex:1;min-width:220px;">
+                        <button id="api-key-save-btn" type="button" class="btn btn-primary btn-sm">儲存金鑰</button>
+                        <button id="api-key-clear-btn" type="button" class="btn btn-outline btn-sm">清除</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 上傳／拍照大卡片 -->
+            <div class="panel" style="margin-top:14px;">
+                <div id="dropzone" class="dropzone">
+                    <div class="dropzone-icon">📸</div>
+                    <h2 class="dropzone-title">拖曳照片到此處，或選擇拍照／上傳方式</h2>
+                    <p class="dropzone-sub">支援 JPG、PNG、WEBP 等格式；選圖後自動壓縮至最長邊 1600px 以加快辨識速度。</p>
+                    <div class="upload-btn-row">
+                        <button id="choose-file-btn" type="button" class="btn btn-primary btn-lg">🖼️ 選擇照片檔案</button>
+                        <button id="system-camera-btn" type="button" class="btn btn-mint btn-lg">📷 系統相機拍照</button>
+                        <button id="live-camera-btn" type="button" class="btn btn-sky-soft btn-lg">🎥 即時鏡頭拍照</button>
+                    </div>
+                    <input id="file-input" type="file" accept="image/*" class="hidden">
+                    <input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden">
+                </div>
+
+                <!-- 圖片預覽與旋轉壓縮設定 -->
+                <div id="preview-section" class="preview-grid hidden">
+                    <div class="preview-img-card">
+                        <img id="preview-img" class="preview-img" alt="已上傳或拍攝的照片預覽">
+                        <div class="preview-img-actions">
+                            <button id="rotate-img-btn" type="button" class="btn btn-sky-soft btn-sm">↻ 向右旋轉 90°</button>
+                            <button id="clear-img-btn" type="button" class="btn btn-outline btn-sm">🗑️ 清除圖片</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <label class="checkbox-label">
+                            <input id="opt-auto-correct" type="checkbox" checked>
+                            <span>自動校訂英文拼字與文法（並補齊句尾標點與翻譯）</span>
+                        </label>
+                        <div class="field-row">
+                            <label class="field-label" for="opt-pass-score">目標通關分數門檻</label>
+                            <select id="opt-pass-score">
+                                <option value="60">60%（入門鼓勵）</option>
+                                <option value="70">70%（穩健練習）</option>
+                                <option value="80" selected>80%（推薦標準）</option>
+                                <option value="90">90%（進階挑戰）</option>
+                            </select>
+                        </div>
+                        <div class="field-row">
+                            <label class="field-label" for="opt-custom-title">自訂網站標題（可留白，由 AI 自動判斷）</label>
+                            <input id="opt-custom-title" type="text" placeholder="例如：五年三班英文朗讀單">
+                        </div>
+                        <button id="analyze-btn" type="button" class="btn btn-mint btn-lg" style="width:100%;">
+                            ✨ 開始辨識並產生網站
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 辨識中載入進度（含取消按鈕） -->
+                <div id="analyze-loading" class="loading-box hidden">
+                    <div class="spinner"></div>
+                    <div id="loading-step-text" class="loading-step-text">正在讀取照片內容…</div>
+                    <button id="cancel-analyze-btn" type="button" class="btn btn-outline btn-sm">取消辨識</button>
+                </div>
+
+                <!-- 辨識錯誤友善提示 -->
+                <div id="generator-error-box" class="notice-error hidden" role="alert">
+                    <span id="generator-error-text"></span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button id="error-retry-btn" type="button" class="btn btn-primary btn-sm">再試一次</button>
+                        <button id="error-manual-btn" type="button" class="btn btn-outline btn-sm">改用手動貼上文字</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 輔助區：範例 & 手動輸入 -->
+            <div class="helper-grid">
+                <div class="helper-card">
+                    <div>
+                        <h3>👀 先體驗範例：東京晴空塔（5 句）</h3>
+                        <p>載入「51304 范睿琪 Ricky」完整校訂後的 5 句中英對照練習單，立即體驗示範朗讀與 80% 口說通關！</p>
+                    </div>
+                    <button id="load-example-btn" type="button" class="btn btn-amber">立即體驗東京晴空塔範例</button>
+                </div>
+                <div class="helper-card">
+                    <div>
+                        <h3>✍️ 手動貼上文字建立</h3>
+                        <p>支援「<code>中文 | 英文</code>」單行格式，或「一行中文、一行英文」交替兩行格式，免照片也能快速建站！</p>
+                    </div>
+                    <button id="toggle-manual-btn" type="button" class="btn btn-sky-soft">展開手動輸入區</button>
+                </div>
+            </div>
+
+            <!-- 手動貼上折疊面板 -->
+            <div id="manual-panel" class="panel hidden" style="margin-top:12px;">
+                <h3 style="margin:0 0 6px;color:var(--primary-dark);">✍️ 手動貼上文字建立練習網站</h3>
+                <p style="margin:0 0 10px;font-size:0.85rem;color:var(--text-muted);">
+                    格式 A：每行 <code>中文 | 英文</code><br>
+                    格式 B：交替兩行（第一行中文、第二行英文）
+                </p>
+                <div class="field-row" style="margin-bottom:8px;">
+                    <input id="manual-title-input" type="text" placeholder="網站標題（例如：我的英文朗讀練習）">
+                </div>
+                <div class="field-row" style="margin-bottom:8px;">
+                    <input id="manual-student-input" type="text" placeholder="學生姓名／班級座號（可留白）">
+                </div>
+                <textarea id="manual-text-input" rows="5" style="width:100%;" placeholder="高度 634 公尺，日文諧音武藏國 | It is 634 meters tall, sounding like &quot;Musashi&quot; in Japanese.&#10;為取代東京鐵塔，改善電波而建 | It was built to send better TV signals."></textarea>
+                <div id="manual-error-text" class="hidden" style="color:var(--coral-dark);font-size:0.85rem;font-weight:700;margin-top:6px;"></div>
+                <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+                    <button id="manual-create-btn" type="button" class="btn btn-mint">產生互動練習網站</button>
+                </div>
+            </div>
+
+            <!-- 歷史紀錄清單 -->
+            <div class="panel" style="margin-top:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <h3 style="margin:0;">📚 最近產生的練習網站</h3>
+                    <span id="history-count-label" style="font-size:0.82rem;color:var(--text-muted);font-weight:700;">共 0 份</span>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             畫面 B：互動朗讀與學生口說練習網站
+             ======================================================= -->
+        <section id="view-practice" class="hidden" aria-label="互動朗讀與口說練習網站">
+            <div class="panel">
+                <div class="export-bar">
+                    <button id="back-to-gen-btn" type="button" class="btn btn-outline">📸 上傳新照片 / 首頁</button>
+                    <button id="open-editor-btn" type="button" class="btn btn-sky-soft">✏️ 編輯內容</button>
+                    <button id="download-html-btn" type="button" class="btn btn-mint">💾 下載獨立網站 (.html)</button>
+                    <button id="copy-all-text-btn" type="button" class="btn btn-outline">📋 複製文本</button>
+                    <button id="download-txt-btn" type="button" class="btn btn-outline">📄 下載文本 (.txt)</button>
+                </div>
+                <div class="export-hint">
+                    💡 下載後的獨立網站不含任何 API 金鑰，可直接雙擊離線開啟，並內建示範朗讀、錄音回放、本機語音比對與自我評分滑桿！
+                </div>
+            </div>
+
+            <header class="hero" style="margin-top:16px;">
+                <div class="hero-text">
+                    <h1 id="practice-title" class="hero-title">英文朗讀練習</h1>
+                    <div class="hero-badges">
+                        <span id="practice-student-badge" class="badge-white hidden"></span>
+                        <span id="practice-goal-badge" class="badge-glass">共 0 句 · 達 80% 通關</span>
+                    </div>
+                </div>
+                <div id="practice-theme-svg" class="hero-svg-wrap" aria-hidden="true"></div>
+            </header>
+
+            <!-- 整體口說通關進度 -->
+            <section class="panel" style="margin-top:16px;" aria-label="口說通關進度">
+                <div class="progress-header">
+                    <div class="progress-title">
+                        <span>口說通關進度</span>
+                        <span id="progress-goal-pill" class="goal-pill">每句口說達 80% 以上即算通過</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span id="overall-count-badge" class="count-pill">已通過 0 / 0 句 · 平均 0%</span>
+                        <button id="clear-lesson-btn" type="button" class="btn btn-outline btn-sm">清除紀錄</button>
+                    </div>
+                </div>
+                <div class="overall-bar-track">
+                    <div id="overall-bar-fill" class="overall-bar-fill"></div>
+                </div>
+                <div id="all-passed-banner" class="all-passed-banner hidden"></div>
+            </section>
+
+            <!-- 示範朗讀控制列 -->
+            <section class="panel" style="margin-top:16px;" aria-label="示範朗讀控制列">
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <button id="play-all-btn" type="button" class="btn btn-primary btn-sm">▶ 連播全部</button>
+                        <button id="stop-all-btn" type="button" class="btn btn-danger btn-sm">■ 停止播放</button>
+                        <label class="control-label" for="pause-select">停頓</label>
+                        <select id="pause-select">
+                            <option value="1000">1 秒</option>
+                            <option value="2000" selected>2 秒</option>
+                            <option value="3000">3 秒</option>
+                        </select>
+                    </div>
+
+                    <div id="version-toggle-group" class="control-group">
+                        <span class="control-label">版本</span>
+                        <button id="mode-corrected-btn" type="button" class="btn-chip active">校訂版</button>
+                        <button id="mode-original-btn" type="button" class="btn-chip">手寫原稿</button>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">語速</span>
+                        <button type="button" class="btn-chip rate-btn" data-rate="0.7">0.7x</button>
+                        <button type="button" class="btn-chip rate-btn" data-rate="0.85">0.85x</option>
+                        <button type="button" class="btn-chip rate-btn active" data-rate="1.0">1.0x</button>
+                        <button type="button" class="btn-chip rate-btn" data-rate="1.15">1.15x</button>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="voice-select">英語語音</label>
+                        <select id="voice-select" style="max-width:190px;">
+                            <option value="">系統預設英語語音</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="toggle-zh-btn" type="button" class="btn btn-sky-soft btn-sm">隱藏中文</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 麥克風提示 -->
+            <div id="mic-error-box" class="notice-error hidden" role="alert">
+                <span id="mic-error-text">無法使用麥克風。</span>
+                <button id="close-mic-error-btn" type="button" class="btn btn-outline btn-sm">關閉</button>
+            </div>
+
+            <!-- 獨立句子卡片列表 -->
+            <section id="sentences-container" aria-label="句子練習卡片"></section>
+        </section>
+    </main>
+
+    <!-- ===== 即時鏡頭拍照 Modal ===== -->
+    <div id="camera-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h2 id="camera-modal-title">🎥 即時鏡頭拍照</h2>
+                <button id="close-camera-modal-btn" type="button" class="btn btn-outline btn-sm">✕ 關閉</button>
+            </div>
+            <div class="modal-body">
+                <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+                <div id="camera-error-msg" class="notice-error hidden" style="margin-top:0;"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="camera-fallback-sys-btn" type="button" class="btn btn-outline btn-sm hidden">改用系統相機</button>
+                <button id="capture-photo-btn" type="button" class="btn btn-mint">📸 快門拍照</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 自訂確認對話框 Modal（取代 confirm） ===== -->
+    <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h2 id="confirm-modal-title">確認操作</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-modal-message" style="margin:0;color:var(--text-mid);font-weight:600;"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-cancel-btn" type="button" class="btn btn-outline">取消</button>
+                <button id="confirm-ok-btn" type="button" class="btn btn-danger">確定執行</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 重新命名 Modal（取代 prompt） ===== -->
+    <div id="rename-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rename-modal-title">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h2 id="rename-modal-title">重新命名練習網站</h2>
+            </div>
+            <div class="modal-body">
+                <input id="rename-input" type="text" placeholder="請輸入新的網站標題">
+            </div>
+            <div class="modal-footer">
+                <button id="rename-cancel-btn" type="button" class="btn btn-outline">取消</button>
+                <button id="rename-save-btn" type="button" class="btn btn-primary">儲存名稱</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 句表編輯器 Modal ===== -->
+    <div id="editor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="editor-modal-title">✏️ 編輯練習網站內容</h2>
+                <button id="close-editor-btn" type="button" class="btn btn-outline btn-sm">✕ 關閉</button>
+            </div>
+            <div class="modal-body">
+                <div class="editor-meta-grid">
+                    <div class="field-row">
+                        <label class="field-label" for="edit-title">網站標題</label>
+                        <input id="edit-title" type="text">
+                    </div>
+                    <div class="field-row">
+                        <label class="field-label" for="edit-student">學生姓名／班級</label>
+                        <input id="edit-student" type="text">
+                    </div>
+                    <div class="field-row">
+                        <label class="field-label" for="edit-pass-score">通關門檻 (50-100%)</label>
+                        <input id="edit-pass-score" type="number" min="50" max="100" step="5">
+                    </div>
+                    <div class="field-row">
+                        <label class="field-label" for="edit-theme-icon">主題圖示</label>
+                        <select id="edit-theme-icon">
+                            <option value="tower">🗼 高塔 (tower)</option>
+                            <option value="animal">🐻 動物 (animal)</option>
+                            <option value="food">🍱 美食 (food)</option>
+                            <option value="science">🔬 科學 (science)</option>
+                            <option value="travel">✈️ 旅行 (travel)</option>
+                            <option value="book">📖 書本 (book)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <strong>句子清單</strong>
+                    <button id="add-sentence-btn" type="button" class="btn btn-sky-soft btn-sm">＋ 新增一句</button>
+                </div>
+                <div id="editor-sentences-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-editor-btn" type="button" class="btn btn-outline">取消</button>
+                <button id="save-editor-btn" type="button" class="btn btn-mint">💾 儲存修改並更新網站</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas 彩帶動畫層與 Toast -->
+    <canvas id="confetti-canvas" class="hidden"></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // 預設空字串以支援執行環境自動注入金鑰；也可透過介面選填自訂金鑰
+            var apiKey = "";
+            var USER_KEY_STORAGE = "auto_eng_custom_gemini_key_v1";
+            var HISTORY_KEY = "auto_eng_practice_history_v2";
+
+            // 正確校訂後的「東京晴空塔」內建範例資料
+            var EXAMPLE_LESSON = {
+                id: "example-tokyo-skytree-v2",
+                title: "東京晴空塔英文朗讀練習（Tokyo Skytree）",
+                studentName: "51304 范睿琪 Ricky（原稿左緣另標註 51305）",
+                themeIcon: "tower",
+                passScore: 80,
+                createdAt: "內建範例",
+                sentences: [
+                    {
+                        zh: "高度 634 公尺，日文諧音武藏國",
+                        enOriginal: 'It is 634 meters tall, sounding like "Musashi" in Japan',
+                        enCorrected: 'It is 634 meters tall, sounding like "Musashi" in Japanese.',
+                        note: '原稿寫成 "in Japan"（在日本），建議改為 "in Japanese"（用日文說），並補上句號。'
+                    },
+                    {
+                        zh: "為取代東京鐵塔，改善電波而建",
+                        enOriginal: "It was built to send better TV signals",
+                        enCorrected: "It was built to send better TV signals.",
+                        note: "原句文法正確，補上句號（中文原意亦包含「取代東京鐵塔」）。"
+                    },
+                    {
+                        zh: "借鏡五重塔心柱設計，可減震一半",
+                        enOriginal: "A center piller helps keep the tower safe in earthquakes",
+                        enCorrected: "A center pillar helps keep the tower safe in earthquakes.",
+                        note: '拼字修正：原稿 "piller" 應改為 "pillar"（柱子），並補上句號。'
+                    },
+                    {
+                        zh: "塔身融入日本傳統建築弧線美學",
+                        enOriginal: "Its curved shape looks like traditional Japanese buildings",
+                        enCorrected: "Its curved shape looks like traditional Japanese buildings.",
+                        note: "原句文法正確，補上句號。"
+                    },
+                    {
+                        zh: "百年前浮世繪畫作神似今日塔景",
+                        enOriginal: "An old painting looks just like the tower today",
+                        enCorrected: "An old painting looks just like the tower today.",
+                        note: "原句文法正確，補上句號。"
+                    }
+                ]
+            };
+
+            // 全域狀態
+            var state = {
+                view: "generator",
+                previewDataUrl: "",
+                liveStream: null,
+                history: [],
+                lesson: null,
+                version: "corrected",
+                rate: 1.0,
+                pauseMs: 2000,
+                showZh: true,
+                selectedVoiceURI: "",
+                voices: [],
+                playSessionId: 0,
+                currentUtterance: null,
+                isPlayingAll: false,
+                playingIdx: null,
+                loopIdx: null,
+                recordingIdx: null,
+                analyzingIdx: null,
+                bestRecords: {},
+                feedbacks: {},
+                hasCelebrated: false,
+                editorDraft: null,
+                renameTargetId: null
+            };
+
+            var toastTimer = null;
+            var pauseTimer = null;
+            var speakDelayTimer = null;
+            var loadingStepTimer = null;
+            var analyzeAbortCtrl = null;
+            var confirmCallback = null;
+
+            var mediaRecorder = null;
+            var recStream = null;
+            var recChunks = [];
+            var recStartMs = 0;
+            var recTimer = null;
+            var speechRec = null;
+            var liveTranscript = "";
+            var currentRecMime = "";
+            var confettiAnimId = null;
+
+            function $(id) { return document.getElementById(id); }
+
+            // ===== 取得目前有效 API Key =====
+            function getActiveApiKey() {
+                if (apiKey && apiKey.trim()) return apiKey.trim();
+                try {
+                    return (window.localStorage.getItem(USER_KEY_STORAGE) || "").trim();
+                } catch (e) {
+                    return "";
+                }
+            }
+
+            function refreshApiKeyStatusUI() {
+                var custom = "";
+                try { custom = (window.localStorage.getItem(USER_KEY_STORAGE) || "").trim(); } catch (e) {}
+                var status = $("api-key-status");
+                if (status) {
+                    status.textContent = custom ? "目前：已設定自訂金鑰 ▼" : "目前：使用環境預設 ▼";
+                }
+                if ($("api-key-input")) $("api-key-input").value = custom;
+            }
+
+            // ===== Toast 與自訂確認 Modal（無 alert/confirm/prompt） =====
+            function showToast(msg) {
+                var t = $("toast");
+                if (!t) return;
+                t.textContent = msg;
+                t.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+            }
+
+            function openConfirmModal(title, message, onConfirm) {
+                $("confirm-modal-title").textContent = title || "確認操作";
+                $("confirm-modal-message").textContent = message || "";
+                confirmCallback = typeof onConfirm === "function" ? onConfirm : null;
+                $("confirm-modal").classList.remove("hidden");
+            }
+
+            function closeConfirmModal() {
+                $("confirm-modal").classList.add("hidden");
+                confirmCallback = null;
+            }
+
+            // ===== 輕量 Canvas 彩帶動畫（結束自動停用） =====
+            function launchConfetti() {
+                var canvas = $("confetti-canvas");
+                if (!canvas || !canvas.getContext) return;
+                if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+                var ctx = canvas.getContext("2d");
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                canvas.classList.remove("hidden");
+
+                var colors = ["#38bdf8", "#fbbf24", "#10b981", "#fb7185", "#a78bfa"];
+                var pieces = [];
+                for (var i = 0; i < 65; i++) {
+                    pieces.push({
+                        x: Math.random() * canvas.width,
+                        y: -10 - Math.random() * 140,
+                        w: 7 + Math.random() * 6,
+                        h: 10 + Math.random() * 8,
+                        vy: 2.8 + Math.random() * 3.4,
+                        vx: (Math.random() - 0.5) * 2.2,
+                        rot: Math.random() * 360,
+                        vrot: (Math.random() - 0.5) * 8,
+                        color: colors[i % colors.length]
+                    });
+                }
+
+                var startTime = Date.now();
+                function step() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    var active = 0;
+                    for (var i = 0; i < pieces.length; i++) {
+                        var p = pieces[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rot += p.vrot;
+                        if (p.y < canvas.height + 24) active++;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot * Math.PI / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    }
+                    if (active > 0 && Date.now() - startTime < 4200) {
+                        confettiAnimId = requestAnimationFrame(step);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        canvas.classList.add("hidden");
+                        confettiAnimId = null;
+                    }
+                }
+                confettiAnimId = requestAnimationFrame(step);
+            }
+
+            function copyTextSafe(text, msg) {
+                try {
+                    var ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.left = "-9999px";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    showToast(msg || "已複製！");
+                } catch (e) {
+                    showToast("複製失敗，請手動選取文字複製");
+                }
+            }
+
+            // ===== 主題 SVG 產生器（內建固定安全向量，無使用者字串拼接） =====
+            function getThemeSvgMarkup(theme) {
+                switch (theme) {
+                    case "animal":
+                        return '<svg viewBox="0 0 120 120" width="98" height="98" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.22)"/><circle cx="38" cy="40" r="13" fill="#fde68a"/><circle cx="82" cy="40" r="13" fill="#fde68a"/><circle cx="60" cy="64" r="30" fill="#ffffff"/><circle cx="49" cy="58" r="4" fill="#0f172a"/><circle cx="71" cy="58" r="4" fill="#0f172a"/><ellipse cx="60" cy="69" rx="7" ry="5" fill="#f59e0b"/></svg>';
+                    case "food":
+                        return '<svg viewBox="0 0 120 120" width="98" height="98" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.22)"/><ellipse cx="60" cy="70" rx="34" ry="18" fill="#ffffff"/><path d="M30 68 Q60 30 90 68 Z" fill="#fde047"/><circle cx="60" cy="40" r="6" fill="#ef4444"/><rect x="26" y="70" width="68" height="8" rx="4" fill="#38bdf8"/></svg>';
+                    case "science":
+                        return '<svg viewBox="0 0 120 120" width="98" height="98" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.22)"/><path d="M48 26 h24 v22 l20 38 a8 8 0 0 1 -7 12 h-50 a8 8 0 0 1 -7 -12 l20 -38 z" fill="#ffffff"/><path d="M36 74 h48 l8 16 h-64 z" fill="#34d399"/><circle cx="52" cy="82" r="3.5" fill="#ffffff"/><circle cx="67" cy="78" r="2.5" fill="#ffffff"/></svg>';
+                    case "travel":
+                        return '<svg viewBox="0 0 120 120" width="98" height="98" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.22)"/><polygon points="22,66 98,36 76,84 58,68" fill="#ffffff"/><line x1="58" y1="68" x2="98" y2="36" stroke="#0284c7" stroke-width="3"/></svg>';
+                    case "book":
+                        return '<svg viewBox="0 0 120 120" width="98" height="98" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.22)"/><path d="M22 40 Q42 32 60 44 Q78 32 98 40 L98 86 Q78 78 60 90 Q42 78 22 86 Z" fill="#ffffff"/><line x1="60" y1="44" x2="60" y2="90" stroke="#0284c7" stroke-width="3"/></svg>';
+                    case "tower":
+                    default:
+                        return '<svg viewBox="0 0 120 126" width="98" height="104" xmlns="http://www.w3.org/2000/svg"><path d="M18 92 h26 a9 9 0 0 0 2 -17 a11 11 0 0 0 -20 -4 a8 8 0 0 0 -8 21 z" fill="rgba(255,255,255,0.72)"/><rect x="58" y="8" width="4" height="26" rx="2" fill="#ffffff"/><rect x="50" y="34" width="20" height="9" rx="3" fill="#ffffff"/><rect x="52" y="37" width="16" height="3" rx="1.5" fill="#0284c7"/><polygon points="52,43 68,43 72,62 48,62" fill="#ffffff"/><rect x="44" y="62" width="32" height="10" rx="4" fill="#ffffff"/><rect x="47" y="65" width="26" height="4" rx="2" fill="#38bdf8"/><path d="M47 72 L73 72 L84 118 L36 118 Z" fill="#ffffff"/><polygon points="44,84 76,84 77,89 43,89" fill="#7dd3fc"/><polygon points="41,97 79,97 80,102 40,102" fill="#38bdf8"/><polygon points="38,110 82,110 83,115 37,115" fill="#0284c7"/></svg>';
+                }
+            }
+
+            // ===== localStorage 安全讀寫 =====
+            function getLessonStorageKey(lessonId) {
+                return "auto_eng_lesson_scores_" + lessonId;
+            }
+            function loadHistory() {
+                try {
+                    var raw = window.localStorage.getItem(HISTORY_KEY);
+                    if (raw) {
+                        var arr = JSON.parse(raw);
+                        if (Array.isArray(arr)) state.history = arr;
+                    }
+                } catch (e) { state.history = []; }
+            }
+            function saveHistory() {
+                try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history.slice(0, 12))); } catch (e) {}
+            }
+            function upsertHistory(lesson) {
+                var copy = JSON.parse(JSON.stringify(lesson));
+                state.history = state.history.filter(function (h) { return h.id !== copy.id; });
+                state.history.unshift(copy);
+                saveHistory();
+                renderHistory();
+            }
+            function loadLessonScores(lessonId) {
+                try {
+                    var raw = window.localStorage.getItem(getLessonStorageKey(lessonId));
+                    if (raw) {
+                        var obj = JSON.parse(raw);
+                        if (obj && typeof obj === "object") return obj;
+                    }
+                } catch (e) {}
+                return {};
+            }
+            function saveLessonScores(lessonId, scores) {
+                try { window.localStorage.setItem(getLessonStorageKey(lessonId), JSON.stringify(scores)); } catch (e) {}
+            }
+
+            // ===== 雙模式切換 =====
+            function switchView(viewName) {
+                stopAllAudio();
+                stopLiveCamera();
+                if (state.recordingIdx !== null) stopRecording();
+
+                state.view = viewName;
+                if (viewName === "generator") {
+                    $("view-generator").classList.remove("hidden");
+                    $("view-practice").classList.add("hidden");
+                    $("nav-generator-btn").classList.add("active");
+                    $("nav-practice-btn").classList.remove("active");
+                    renderHistory();
+                } else {
+                    $("view-generator").classList.add("hidden");
+                    $("view-practice").classList.remove("hidden");
+                    $("nav-generator-btn").classList.remove("active");
+                    $("nav-practice-btn").classList.add("active");
+                    $("nav-practice-btn").disabled = false;
+                }
+                window.scrollTo(0, 0);
+            }
+
+            // ===== 圖片縮放、旋轉與 MIME 清理 =====
+            function processImageToDataUrl(imgElement, maxSide, quality, rotateDeg) {
+                var canvas = document.createElement("canvas");
+                var w = imgElement.naturalWidth || imgElement.width;
+                var h = imgElement.naturalHeight || imgElement.height;
+                var deg = ((rotateDeg || 0) % 360 + 360) % 360;
+                var swapped = deg === 90 || deg === 270;
+                var targetW = swapped ? h : w;
+                var targetH = swapped ? w : h;
+                var scale = Math.max(targetW, targetH) > maxSide ? maxSide / Math.max(targetW, targetH) : 1;
+
+                canvas.width = Math.max(1, Math.round(targetW * scale));
+                canvas.height = Math.max(1, Math.round(targetH * scale));
+                var ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.translate(canvas.width / 2, canvas.height / 2);
+                ctx.rotate(deg * Math.PI / 180);
+                ctx.drawImage(imgElement, -(w * scale) / 2, -(h * scale) / 2, w * scale, h * scale);
+                return canvas.toDataURL("image/jpeg", quality || 0.85);
+            }
+
+            function cleanImageDataUrl(dataUrl) {
+                var match = String(dataUrl || "").match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/i);
+                if (match) return { mimeType: match[1].toLowerCase(), data: match[2].trim() };
+                var idx = String(dataUrl || "").indexOf(",");
+                return { mimeType: "image/jpeg", data: idx >= 0 ? dataUrl.slice(idx + 1).trim() : String(dataUrl || "").trim() };
+            }
+
+            function cleanAudioMime(mime) {
+                var m = String(mime || "audio/webm").split(";")[0].trim().toLowerCase();
+                if (m === "audio/webm" || m === "audio/mp4" || m === "audio/ogg" || m === "audio/wav") return m;
+                return "audio/webm";
+            }
+
+            function showPreviewDataUrl(dataUrl) {
+                state.previewDataUrl = dataUrl;
+                $("preview-img").src = dataUrl;
+                $("preview-section").classList.remove("hidden");
+                $("generator-error-box").classList.add("hidden");
+            }
+
+            function handleImageFile(file) {
+                if (!file || !file.type || file.type.indexOf("image/") !== 0) {
+                    showToast("請選擇圖片檔案（JPG / PNG / WEBP）");
+                    return;
+                }
+                try {
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        var img = new Image();
+                        img.onload = function () {
+                            try {
+                                showPreviewDataUrl(processImageToDataUrl(img, 1600, 0.85, 0));
+                            } catch (e) {
+                                showPreviewDataUrl(String(ev.target.result || ""));
+                            }
+                        };
+                        img.onerror = function () { showToast("無法解碼此圖片，請換一張再試"); };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                } catch (e) { showToast("讀取圖片失敗"); }
+            }
+
+            function rotatePreview90() {
+                if (!state.previewDataUrl) return;
+                var img = new Image();
+                img.onload = function () {
+                    try {
+                        showPreviewDataUrl(processImageToDataUrl(img, 1600, 0.85, 90));
+                    } catch (e) { showToast("旋轉圖片失敗"); }
+                };
+                img.src = state.previewDataUrl;
+            }
+
+            // ===== 即時鏡頭 Modal =====
+            function stopLiveCamera() {
+                try {
+                    if (state.liveStream) {
+                        state.liveStream.getTracks().forEach(function (t) { t.stop(); });
+                    }
+                } catch (e) {}
+                state.liveStream = null;
+                var v = $("camera-video");
+                if (v) v.srcObject = null;
+            }
+
+            async function openLiveCameraModal() {
+                $("camera-modal").classList.remove("hidden");
+                $("camera-error-msg").classList.add("hidden");
+                $("camera-fallback-sys-btn").classList.add("hidden");
+                $("capture-photo-btn").disabled = true;
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    $("camera-error-msg").textContent = "目前瀏覽器或預覽環境不支援即時鏡頭，請改用「系統相機拍照」或「選擇照片檔案」。";
+                    $("camera-error-msg").classList.remove("hidden");
+                    $("camera-fallback-sys-btn").classList.remove("hidden");
+                    return;
+                }
+                try {
+                    var stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+                    state.liveStream = stream;
+                    $("camera-video").srcObject = stream;
+                    $("capture-photo-btn").disabled = false;
+                } catch (e) {
+                    $("camera-error-msg").textContent = "無法開啟鏡頭（可能被權限或 iframe 封鎖），請改用「系統相機拍照」或上傳檔案。";
+                    $("camera-error-msg").classList.remove("hidden");
+                    $("camera-fallback-sys-btn").classList.remove("hidden");
+                }
+            }
+
+            function closeLiveCameraModal() {
+                stopLiveCamera();
+                $("camera-modal").classList.add("hidden");
+            }
+
+            function captureFromLiveVideo() {
+                var video = $("camera-video");
+                if (!video || !video.videoWidth) { showToast("鏡頭尚未準備好，請稍候"); return; }
+                try {
+                    var canvas = document.createElement("canvas");
+                    var maxSide = 1600;
+                    var scale = Math.min(1, maxSide / Math.max(video.videoWidth, video.videoHeight));
+                    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+                    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+                    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+                    showPreviewDataUrl(canvas.toDataURL("image/jpeg", 0.85));
+                    closeLiveCameraModal();
+                    showToast("拍照完成！請點「開始辨識並產生網站」");
+                } catch (e) {
+                    showToast("擷取畫面失敗，請重試");
+                }
+            }
+
+            // ===== 嚴謹 JSON 解析與錯誤訊息轉換 =====
+            function extractAndParseJson(text) {
+                var s = String(text || "").trim();
+                s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+                var start = s.indexOf("{");
+                var end = s.lastIndexOf("}");
+                if (start !== -1 && end !== -1 && end > start) {
+                    s = s.slice(start, end + 1);
+                }
+                return JSON.parse(s);
+            }
+
+            function formatApiError(status, detailText) {
+                if (status === 401 || status === 403) return "API 金鑰無效或無權限，請檢查金鑰設定，或改用「體驗範例 / 手動貼上文字」。";
+                if (status === 429) return "目前已達 API 配額上限，請稍後再試或改用手動貼上文字。";
+                if (status === 400 || status === 404) return "請求格式或模型異常（" + status + "），請稍後再試。";
+                return "辨識服務暫時無法回應（" + status + "）" + (detailText ? "：" + detailText.slice(0, 60) : "");
+            }
+
+            // ===== 呼叫 Gemini API 辨識照片 =====
+            async function analyzePhotoWithGemini() {
+                if (!state.previewDataUrl) { showToast("請先上傳或拍攝一張照片"); return; }
+                $("generator-error-box").classList.add("hidden");
+                $("analyze-loading").classList.remove("hidden");
+                $("analyze-btn").disabled = true;
+
+                var steps = ["正在讀取照片內容…", "正在整理中英對照與校訂建議…", "正在組裝互動練習網站…"];
+                var sIdx = 0;
+                $("loading-step-text").textContent = steps[0];
+                clearInterval(loadingStepTimer);
+                loadingStepTimer = setInterval(function () {
+                    sIdx = (sIdx + 1) % steps.length;
+                    $("loading-step-text").textContent = steps[sIdx];
+                }, 1500);
+
+                analyzeAbortCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+                var autoCorrect = $("opt-auto-correct").checked;
+                var passScore = Math.max(50, Math.min(100, Number($("opt-pass-score").value) || 80));
+                var customTitle = $("opt-custom-title").value.trim();
+
+                try {
+                    var key = getActiveApiKey();
+                    var cleaned = cleanImageDataUrl(state.previewDataUrl);
+                    var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+                    var prompt = "請仔細閱讀這張學習單或筆記照片，萃取出所有練習句子。"
+                        + (autoCorrect
+                            ? "請忠實保留 enOriginal 原文拼寫，並在 enCorrected 提供校訂後自然正確的英文（補齊標點），note 以繁體中文簡短說明修改原因；若無修改可為空字串。"
+                            : "請忠實轉錄原圖中英文，缺漏處可簡短補齊。")
+                        + "\n請只回傳純 JSON，格式：\n"
+                        + '{"title":"繁體中文主題標題","studentName":"學生班級座號姓名（無則空字串）","themeIcon":"從 tower/animal/food/science/travel/book 選一個","sentences":[{"zh":"繁體中文","enOriginal":"照片原文英文","enCorrected":"校訂英文","note":"校訂說明"}]}';
+
+                    var fetchOpts = {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            contents: [{
+                                role: "user",
+                                parts: [
+                                    { text: prompt },
+                                    { inlineData: { mimeType: cleaned.mimeType, data: cleaned.data } }
+                                ]
+                            }],
+                            generationConfig: { responseMimeType: "application/json" }
+                        })
+                    };
+                    if (analyzeAbortCtrl) fetchOpts.signal = analyzeAbortCtrl.signal;
+
+                    var res = await fetch(endpoint, fetchOpts);
+                    if (!res.ok) {
+                        var errBody = "";
+                        try { errBody = await res.text(); } catch (e) {}
+                        throw new Error(formatApiError(res.status, errBody));
+                    }
+                    var data = await res.json();
+                    var rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+                    if (!rawText) throw new Error("AI 未回傳文字內容，請確認照片清晰後再試一次。");
+
+                    var parsed = extractAndParseJson(rawText);
+                    if (!parsed || !Array.isArray(parsed.sentences) || parsed.sentences.length === 0) {
+                        throw new Error("未在照片中辨識到有效句子，請換一張學習單照片或改用手動貼上文字。");
+                    }
+
+                    var validSentences = parsed.sentences.map(function (s) {
+                        var enO = String(s.enOriginal || s.enCorrected || "").trim();
+                        var enC = String(s.enCorrected || s.enOriginal || "").trim();
+                        return { zh: String(s.zh || "").trim(), enOriginal: enO, enCorrected: enC, note: String(s.note || "").trim() };
+                    }).filter(function (s) { return s.enOriginal || s.enCorrected || s.zh; });
+
+                    if (validSentences.length === 0) throw new Error("辨識結果為空白句子，請重試或改用手動輸入。");
+
+                    var newLesson = {
+                        id: "lesson-" + Date.now(),
+                        title: customTitle || parsed.title || "英文朗讀練習",
+                        studentName: String(parsed.studentName || "").trim(),
+                        themeIcon: parsed.themeIcon || "book",
+                        passScore: passScore,
+                        createdAt: new Date().toLocaleString("zh-TW", { hour12: false }),
+                        sentences: validSentences
+                    };
+                    upsertHistory(newLesson);
+                    openLesson(newLesson);
+                    showToast("✨ 已成功自動產生練習網站！");
+                } catch (err) {
+                    if (err && err.name === "AbortError") {
+                        showToast("已取消辨識");
+                    } else {
+                        $("generator-error-text").textContent = (err && err.message) ? err.message : "網路或辨識發生錯誤，請檢查連線或改用手動貼上文字。";
+                        $("generator-error-box").classList.remove("hidden");
+                    }
+                } finally {
+                    clearInterval(loadingStepTimer);
+                    analyzeAbortCtrl = null;
+                    $("analyze-loading").classList.add("hidden");
+                    $("analyze-btn").disabled = false;
+                }
+            }
+
+            // ===== 歷史清單 =====
+            function renderHistory() {
+                var box = $("history-list");
+                box.textContent = "";
+                $("history-count-label").textContent = "共 " + state.history.length + " 份";
+
+                if (state.history.length === 0) {
+                    var empty = document.createElement("p");
+                    empty.style.cssText = "margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;";
+                    empty.textContent = "目前尚無歷史紀錄，可先點擊上方「東京晴空塔（5 句）」範例體驗！";
+                    box.appendChild(empty);
+                    return;
+                }
+
+                state.history.forEach(function (item) {
+                    var scores = loadLessonScores(item.id);
+                    var passed = 0;
+                    for (var i = 0; i < item.sentences.length; i++) {
+                        if (scores[i] && scores[i].passed) passed++;
+                    }
+                    var row = document.createElement("div");
+                    row.className = "history-item";
+
+                    var info = document.createElement("div");
+                    info.className = "history-info";
+                    var t = document.createElement("span");
+                    t.className = "history-title";
+                    t.textContent = item.title;
+                    var m = document.createElement("span");
+                    m.className = "history-meta";
+                    m.textContent = (item.studentName ? item.studentName + " · " : "") + item.sentences.length + " 句 · 已通關 " + passed + "/" + item.sentences.length;
+                    info.appendChild(t);
+                    info.appendChild(m);
+
+                    var acts = document.createElement("div");
+                    acts.className = "history-actions";
+
+                    var openBtn = document.createElement("button");
+                    openBtn.type = "button"; openBtn.className = "btn btn-primary btn-sm"; openBtn.textContent = "開啟";
+                    openBtn.addEventListener("click", function () { openLesson(item); });
+
+                    var renBtn = document.createElement("button");
+                    renBtn.type = "button"; renBtn.className = "btn btn-sky-soft btn-sm"; renBtn.textContent = "重新命名";
+                    renBtn.addEventListener("click", function () {
+                        state.renameTargetId = item.id;
+                        $("rename-input").value = item.title;
+                        $("rename-modal").classList.remove("hidden");
+                    });
+
+                    var delBtn = document.createElement("button");
+                    delBtn.type = "button"; delBtn.className = "btn btn-outline btn-sm"; delBtn.textContent = "刪除";
+                    delBtn.addEventListener("click", function () {
+                        openConfirmModal("刪除歷史網站", "確定要刪除「" + item.title + "」嗎？此動作無法復原。", function () {
+                            state.history = state.history.filter(function (h) { return h.id !== item.id; });
+                            saveHistory();
+                            renderHistory();
+                            showToast("已刪除歷史紀錄");
+                        });
+                    });
+
+                    acts.appendChild(openBtn);
+                    acts.appendChild(renBtn);
+                    acts.appendChild(delBtn);
+                    row.appendChild(info);
+                    row.appendChild(acts);
+                    box.appendChild(row);
+                });
+            }
+
+            // ===== 畫面 B：渲染與進度 =====
+            function openLesson(lessonObj) {
+                state.lesson = JSON.parse(JSON.stringify(lessonObj));
+                if (!state.lesson.passScore) state.lesson.passScore = 80;
+                state.version = "corrected";
+                state.playingIdx = null;
+                state.loopIdx = null;
+                state.recordingIdx = null;
+                state.analyzingIdx = null;
+                state.feedbacks = {};
+                state.hasCelebrated = false;
+                state.bestRecords = loadLessonScores(state.lesson.id);
+
+                updatePracticeHeader();
+                renderSentences();
+                updateOverallProgress();
+                switchView("practice");
+            }
+
+            function updatePracticeHeader() {
+                if (!state.lesson) return;
+                $("practice-title").textContent = state.lesson.title || "英文朗讀練習";
+                var stu = $("practice-student-badge");
+                if (state.lesson.studentName) {
+                    stu.textContent = state.lesson.studentName;
+                    stu.classList.remove("hidden");
+                } else {
+                    stu.classList.add("hidden");
+                }
+                $("practice-goal-badge").textContent = "共 " + state.lesson.sentences.length + " 句 · 達 " + state.lesson.passScore + "% 通關";
+                $("progress-goal-pill").textContent = "每句口說達 " + state.lesson.passScore + "% 以上即算通過";
+                $("practice-theme-svg").innerHTML = getThemeSvgMarkup(state.lesson.themeIcon || "book");
+                $("mode-corrected-btn").classList.toggle("active", state.version === "corrected");
+                $("mode-original-btn").classList.toggle("active", state.version === "original");
+            }
+
+            function updateOverallProgress() {
+                if (!state.lesson) return;
+                var total = state.lesson.sentences.length;
+                var passedCount = 0;
+                var sumBest = 0;
+                for (var i = 0; i < total; i++) {
+                    var r = state.bestRecords[i];
+                    if (r) {
+                        if (r.passed) passedCount++;
+                        sumBest += Number(r.bestScore) || 0;
+                    }
+                }
+                var avg = total > 0 ? Math.round(sumBest / total) : 0;
+                $("overall-count-badge").textContent = "已通過 " + passedCount + " / " + total + " 句 · 平均 " + avg + "%";
+                $("overall-bar-fill").style.width = total > 0 ? (passedCount / total * 100) + "%" : "0%";
+                var banner = $("all-passed-banner");
+                if (total > 0 && passedCount === total) {
+                    banner.textContent = "🎉 太棒了！全部 " + total + " 句都達標通關！真是英文朗讀小達人！✨";
+                    banner.classList.remove("hidden");
+                    if (!state.hasCelebrated) {
+                        state.hasCelebrated = true;
+                        launchConfetti();
+                    }
+                } else {
+                    banner.classList.add("hidden");
+                }
+            }
+
+            function createWaveBars() {
+                var w = document.createElement("span");
+                w.className = "wave-bars";
+                for (var i = 0; i < 3; i++) {
+                    var b = document.createElement("span");
+                    b.className = "wave-bar";
+                    w.appendChild(b);
+                }
+                return w;
+            }
+
+            function renderSentences() {
+                var container = $("sentences-container");
+                container.textContent = "";
+                if (!state.lesson) return;
+                var passThreshold = state.lesson.passScore || 80;
+
+                state.lesson.sentences.forEach(function (item, idx) {
+                    var isPlaying = state.playingIdx === idx;
+                    var isLooping = state.loopIdx === idx;
+                    var isRecording = state.recordingIdx === idx;
+                    var isAnalyzing = state.analyzingIdx === idx;
+                    var best = state.bestRecords[idx];
+                    var fb = state.feedbacks[idx];
+                    var enText = state.version === "corrected"
+                        ? (item.enCorrected || item.enOriginal)
+                        : (item.enOriginal || item.enCorrected);
+
+                    var card = document.createElement("article");
+                    card.className = "sentence-card" + (isPlaying ? " is-playing" : "") + (isRecording ? " is-recording" : "") + (best && best.passed ? " is-passed" : "");
+
+                    var top = document.createElement("div");
+                    top.className = "card-top";
+                    var left = document.createElement("div");
+                    left.className = "card-top-left";
+                    var num = document.createElement("span");
+                    num.className = "num-badge";
+                    num.textContent = best && best.passed ? "✓" : String(idx + 1);
+                    left.appendChild(num);
+
+                    var st = document.createElement("span");
+                    if (best && best.passed) {
+                        st.className = "status-badge passed";
+                        st.textContent = "已通過 ✓ " + best.bestScore + "%";
+                    } else if (best && best.bestScore > 0) {
+                        st.className = "status-badge trying";
+                        st.textContent = "加油中 " + best.bestScore + "%";
+                    } else {
+                        st.className = "status-badge";
+                        st.textContent = "尚未通過";
+                    }
+                    left.appendChild(st);
+
+                    var bestTxt = document.createElement("span");
+                    bestTxt.className = "best-score-text";
+                    bestTxt.textContent = best && best.bestScore > 0 ? "最高分：" + best.bestScore + "%" : "目標：" + passThreshold + "%";
+                    top.appendChild(left);
+                    top.appendChild(bestTxt);
+                    card.appendChild(top);
+
+                    var enP = document.createElement("p");
+                    enP.className = "sentence-en";
+                    enP.textContent = enText;
+                    card.appendChild(enP);
+
+                    if (state.showZh && item.zh) {
+                        var zhP = document.createElement("p");
+                        zhP.className = "sentence-zh";
+                        zhP.textContent = item.zh;
+                        card.appendChild(zhP);
+                    }
+
+                    if (item.note && state.version === "corrected") {
+                        var noteDiv = document.createElement("div");
+                        noteDiv.className = "sentence-note";
+                        var ni = document.createElement("span"); ni.textContent = "💡";
+                        var nt = document.createElement("span"); nt.textContent = item.note;
+                        noteDiv.appendChild(ni); noteDiv.appendChild(nt);
+                        card.appendChild(noteDiv);
+                    }
+
+                    var acts = document.createElement("div");
+                    acts.className = "card-actions";
+
+                    var playBtn = document.createElement("button");
+                    playBtn.type = "button";
+                    playBtn.className = "btn " + (isPlaying ? "btn-danger" : "btn-primary") + " btn-sm";
+                    if (isPlaying) {
+                        playBtn.appendChild(createWaveBars());
+                        var sp = document.createElement("span"); sp.textContent = "停止";
+                        playBtn.appendChild(sp);
+                    } else {
+                        playBtn.textContent = "🔊 示範朗讀";
+                    }
+                    playBtn.addEventListener("click", function () {
+                        if (state.playingIdx === idx && !state.isPlayingAll) stopAllAudio();
+                        else { state.isPlayingAll = false; speakSentence(idx); }
+                    });
+                    acts.appendChild(playBtn);
+
+                    var loopBtn = document.createElement("button");
+                    loopBtn.type = "button";
+                    loopBtn.className = "btn " + (isLooping ? "btn-sky-soft" : "btn-outline") + " btn-sm";
+                    loopBtn.textContent = isLooping ? "🔁 循環中" : "🔁 單句循環";
+                    loopBtn.addEventListener("click", function () {
+                        if (state.loopIdx === idx) { state.loopIdx = null; stopAllAudio(); }
+                        else { state.isPlayingAll = false; state.loopIdx = idx; speakSentence(idx); showToast("已開啟第 " + (idx + 1) + " 句循環"); }
+                    });
+                    acts.appendChild(loopBtn);
+
+                    var copyBtn = document.createElement("button");
+                    copyBtn.type = "button"; copyBtn.className = "btn btn-outline btn-sm"; copyBtn.textContent = "📋 複製句子";
+                    copyBtn.addEventListener("click", function () { copyTextSafe(enText, "已複製第 " + (idx + 1) + " 句！"); });
+                    acts.appendChild(copyBtn);
+
+                    var recBtn = document.createElement("button");
+                    recBtn.type = "button";
+                    recBtn.className = "btn btn-speak-student" + (isRecording ? " recording" : "");
+                    recBtn.disabled = isAnalyzing;
+                    if (isRecording) {
+                        var dot = document.createElement("span"); dot.className = "rec-dot"; recBtn.appendChild(dot);
+                        var ts = document.createElement("span"); ts.id = "rec-timer-" + idx; ts.textContent = "⏹ 停止並評分 (0s)";
+                        recBtn.appendChild(ts);
+                    } else if (isAnalyzing) {
+                        recBtn.textContent = "⏳ 評分中…";
+                    } else {
+                        recBtn.textContent = fb ? "🎤 再挑戰一次" : "🎤 學生口說";
+                    }
+                    recBtn.addEventListener("click", function () {
+                        if (state.recordingIdx === idx) stopRecording();
+                        else startRecording(idx);
+                    });
+                    acts.appendChild(recBtn);
+                    card.appendChild(acts);
+
+                    if (isRecording) {
+                        var lb = document.createElement("div");
+                        lb.className = "recording-live-box";
+                        var l1 = document.createElement("div"); l1.textContent = "● 正在錄音中…唸完後請點擊「停止並評分」。";
+                        var l2 = document.createElement("div"); l2.id = "live-transcript-" + idx; l2.className = "live-transcript";
+                        l2.textContent = liveTranscript || "等待語音辨識文字…（錄音仍正常進行中）";
+                        lb.appendChild(l1); lb.appendChild(l2);
+                        card.appendChild(lb);
+                    }
+
+                    if (fb && !isRecording) {
+                        var fbBox = document.createElement("div");
+                        fbBox.className = "feedback-box" + (fb.passed ? " passed" : "");
+
+                        var fh = document.createElement("div"); fh.className = "feedback-header";
+                        var leftF = document.createElement("div"); leftF.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;";
+                        var sBig = document.createElement("span"); sBig.className = "score-big"; sBig.textContent = fb.score + "%";
+                        var mTag = document.createElement("span"); mTag.className = "mode-tag"; mTag.textContent = fb.modeLabel || "評分結果";
+                        leftF.appendChild(sBig); leftF.appendChild(mTag);
+
+                        var sTag = document.createElement("span"); sTag.className = "score-tag";
+                        sTag.textContent = fb.passed
+                            ? "🏆 通過！" + (fb.score >= 95 ? " 太完美啦！" : " 好棒！")
+                            : "再加油！離 " + passThreshold + "% 還差 " + Math.max(1, passThreshold - fb.score) + "%";
+                        fh.appendChild(leftF); fh.appendChild(sTag);
+                        fbBox.appendChild(fh);
+
+                        var track = document.createElement("div"); track.className = "score-track";
+                        var fill = document.createElement("div"); fill.className = "score-fill"; fill.style.width = Math.max(0, Math.min(100, fb.score)) + "%";
+                        var mark = document.createElement("div"); mark.className = "pass-line-mark"; mark.style.left = passThreshold + "%";
+                        track.appendChild(fill); track.appendChild(mark); fbBox.appendChild(track);
+
+                        var lbls = document.createElement("div"); lbls.className = "score-track-labels";
+                        var a0 = document.createElement("span"); a0.textContent = "0%";
+                        var aP = document.createElement("span"); aP.style.color = "#dc2626"; aP.textContent = "通過線 " + passThreshold + "%";
+                        var a1 = document.createElement("span"); a1.textContent = "100%";
+                        lbls.appendChild(a0); lbls.appendChild(aP); lbls.appendChild(a1); fbBox.appendChild(lbls);
+
+                        var pP = document.createElement("p"); pP.className = "feedback-message"; pP.textContent = fb.praise; fbBox.appendChild(pP);
+                        if (fb.tip) {
+                            var tP = document.createElement("p"); tP.className = "feedback-tip"; tP.textContent = "💡 " + fb.tip; fbBox.appendChild(tP);
+                        }
+
+                        if (Array.isArray(fb.wordChecks) && fb.wordChecks.length > 0) {
+                            var chips = document.createElement("div"); chips.className = "word-chips";
+                            fb.wordChecks.forEach(function (wc) {
+                                var c = document.createElement("span");
+                                var cls = wc.status === "matched" ? "matched" : (wc.status === "close" ? "close" : "missing");
+                                c.className = "word-chip " + cls;
+                                c.textContent = wc.word;
+                                chips.appendChild(c);
+                            });
+                            fbBox.appendChild(chips);
+                        }
+
+                        if (fb.heardText) {
+                            var ht = document.createElement("div"); ht.className = "transcript-line"; ht.textContent = "👂 辨識內容：" + fb.heardText; fbBox.appendChild(ht);
+                        }
+
+                        if (fb.audioUrl) {
+                            var au = document.createElement("audio"); au.className = "audio-playback"; au.controls = true; au.src = fb.audioUrl; fbBox.appendChild(au);
+                        }
+
+                        // 自我檢核評分備援（1～5 顆星 + 0–100% 滑桿）
+                        if (fb.selfCheckOnly) {
+                            var scBox = document.createElement("div"); scBox.className = "self-check-box";
+                            var scTitle = document.createElement("div");
+                            scTitle.style.cssText = "font-size:0.86rem;font-weight:800;color:var(--primary-dark);";
+                            scTitle.textContent = "此瀏覽器不支援自動辨識，請先回放錄音並進行自我評分：";
+                            scBox.appendChild(scTitle);
+
+                            var sliderVal = 80;
+                            var starRow = document.createElement("div"); starRow.className = "star-row";
+                            var slider = document.createElement("input"); slider.type = "range"; slider.min = "0"; slider.max = "100"; slider.step = "5"; slider.value = String(sliderVal);
+                            var valLbl = document.createElement("strong"); valLbl.textContent = sliderVal + "%";
+
+                            var starBtns = [];
+                            [20, 40, 60, 80, 100].forEach(function (sv, si) {
+                                var sb = document.createElement("button"); sb.type = "button"; sb.className = "star-btn" + (sv <= sliderVal ? " active" : "");
+                                sb.textContent = "★";
+                                sb.title = (si + 1) + " 顆星 (" + sv + "%)";
+                                sb.addEventListener("click", function () {
+                                    sliderVal = sv; slider.value = String(sv); valLbl.textContent = sv + "%";
+                                    starBtns.forEach(function (b, bi) { b.classList.toggle("active", (bi + 1) * 20 <= sv); });
+                                });
+                                starBtns.push(sb); starRow.appendChild(sb);
+                            });
+                            scBox.appendChild(starRow);
+
+                            var sRow = document.createElement("div"); sRow.className = "slider-row";
+                            slider.addEventListener("input", function () {
+                                sliderVal = Number(slider.value); valLbl.textContent = sliderVal + "%";
+                                starBtns.forEach(function (b, bi) { b.classList.toggle("active", (bi + 1) * 20 <= sliderVal); });
+                            });
+                            var applySelfBtn = document.createElement("button"); applySelfBtn.type = "button"; applySelfBtn.className = "btn btn-primary btn-sm"; applySelfBtn.textContent = "套用自我評分";
+                            applySelfBtn.addEventListener("click", function () {
+                                var passed = sliderVal >= passThreshold;
+                                applyFeedback(idx, {
+                                    score: sliderVal,
+                                    passed: passed,
+                                    modeLabel: "自我檢核評分",
+                                    praise: passed ? "太棒了！你願意認真聽自己的聲音並達標通關！" : "勇敢檢視自己的發音就是最棒的進步，再試一次會更順喔！",
+                                    tip: passed ? "可以試著關閉中文挑戰背誦！" : "建議再聽一次示範朗讀後重新錄音。",
+                                    heardText: "", wordChecks: [], audioUrl: fb.audioUrl, selfCheckOnly: false
+                                });
+                            });
+                            sRow.appendChild(slider); sRow.appendChild(valLbl); sRow.appendChild(applySelfBtn);
+                            scBox.appendChild(sRow);
+                            fbBox.appendChild(scBox);
+                        }
+
+                        var ff = document.createElement("div"); ff.className = "feedback-footer";
+                        var rBtn = document.createElement("button"); rBtn.type = "button"; rBtn.className = "btn btn-mint btn-sm"; rBtn.textContent = "🎤 再挑戰一次";
+                        rBtn.addEventListener("click", function () { startRecording(idx); });
+                        ff.appendChild(rBtn);
+                        fbBox.appendChild(ff);
+                        card.appendChild(fbBox);
+                    }
+
+                    container.appendChild(card);
+                });
+            }
+
+            // ===== 示範朗讀（playSessionId + 80ms 延遲 + 防 GC） =====
+            function loadVoices() {
+                try {
+                    if (!window.speechSynthesis) return;
+                    var all = window.speechSynthesis.getVoices() || [];
+                    var en = all.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf("en") === 0; });
+                    state.voices = en.length > 0 ? en : all;
+                    var sel = $("voice-select"); sel.textContent = "";
+                    if (state.voices.length === 0) {
+                        var d = document.createElement("option"); d.value = ""; d.textContent = "系統預設英語語音"; sel.appendChild(d); return;
+                    }
+                    state.voices.forEach(function (v) {
+                        var o = document.createElement("option"); o.value = v.voiceURI; o.textContent = v.name + " (" + v.lang + ")"; sel.appendChild(o);
+                    });
+                    if (!state.selectedVoiceURI) state.selectedVoiceURI = state.voices[0].voiceURI;
+                    sel.value = state.selectedVoiceURI;
+                } catch (e) {}
+            }
+
+            function stopAllAudio() {
+                state.playSessionId++;
+                clearTimeout(pauseTimer);
+                clearTimeout(speakDelayTimer);
+                state.isPlayingAll = false;
+                state.playingIdx = null;
+                state.loopIdx = null;
+                state.currentUtterance = null;
+                try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+                try {
+                    var auds = document.querySelectorAll("audio");
+                    for (var i = 0; i < auds.length; i++) auds[i].pause();
+                } catch (e) {}
+                if (state.view === "practice") renderSentences();
+            }
+
+            function speakSentence(idx, onDone) {
+                if (!state.lesson || !state.lesson.sentences[idx]) return;
+                if (!window.speechSynthesis) { showToast("此瀏覽器不支援示範朗讀"); return; }
+
+                var mySession = ++state.playSessionId;
+                clearTimeout(pauseTimer);
+                clearTimeout(speakDelayTimer);
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+
+                state.playingIdx = idx;
+                renderSentences();
+
+                // 80ms 安全延遲，避免 Chrome cancel() 後立即 speak() 被吞掉
+                speakDelayTimer = setTimeout(function () {
+                    if (mySession !== state.playSessionId) return;
+                    try {
+                        var item = state.lesson.sentences[idx];
+                        var txt = state.version === "corrected" ? (item.enCorrected || item.enOriginal) : (item.enOriginal || item.enCorrected);
+                        var u = new SpeechSynthesisUtterance(txt);
+                        u.lang = "en-US";
+                        u.rate = state.rate;
+                        if (state.selectedVoiceURI) {
+                            for (var i = 0; i < state.voices.length; i++) {
+                                if (state.voices[i].voiceURI === state.selectedVoiceURI) { u.voice = state.voices[i]; break; }
+                            }
+                        }
+                        u.onend = function () {
+                            if (mySession !== state.playSessionId) return;
+                            state.currentUtterance = null;
+                            if (state.loopIdx === idx) {
+                                pauseTimer = setTimeout(function () {
+                                    if (mySession === state.playSessionId && state.loopIdx === idx) speakSentence(idx);
+                                }, state.pauseMs);
+                            } else if (typeof onDone === "function") {
+                                onDone();
+                            } else {
+                                state.playingIdx = null;
+                                renderSentences();
+                            }
+                        };
+                        u.onerror = function () {
+                            if (mySession !== state.playSessionId) return;
+                            state.currentUtterance = null;
+                            state.playingIdx = null;
+                            state.isPlayingAll = false;
+                            renderSentences();
+                        };
+                        state.currentUtterance = u; // 防止 GC 回收
+                        window.speechSynthesis.speak(u);
+                    } catch (e) {
+                        state.playingIdx = null;
+                        renderSentences();
+                    }
+                }, 80);
+            }
+
+            function playAllFrom(idx) {
+                if (!state.isPlayingAll || !state.lesson || idx >= state.lesson.sentences.length) {
+                    state.isPlayingAll = false;
+                    state.playingIdx = null;
+                    renderSentences();
+                    return;
+                }
+                speakSentence(idx, function () {
+                    if (!state.isPlayingAll) return;
+                    pauseTimer = setTimeout(function () { if (state.isPlayingAll) playAllFrom(idx + 1); }, state.pauseMs);
+                });
+            }
+
+            // ===== 錄音與三重評分 =====
+            function levenshtein(a, b) {
+                var m = a.length, n = b.length, dp = [];
+                for (var i = 0; i <= m; i++) dp[i] = [i];
+                for (var j = 0; j <= n; j++) dp[0][j] = j;
+                for (var r = 1; r <= m; r++) {
+                    for (var c = 1; c <= n; c++) {
+                        dp[r][c] = Math.min(dp[r - 1][c] + 1, dp[r][c - 1] + 1, dp[r - 1][c - 1] + (a[r - 1] === b[c - 1] ? 0 : 1));
+                    }
+                }
+                return dp[m][n];
+            }
+
+            function matchTokenStatus(word, heardLower, heardTokens) {
+                var clean = word.toLowerCase().replace(/[^a-z0-9]/g, "");
+                if (!clean) return "matched";
+                if (clean === "634") {
+                    if (heardLower.indexOf("634") !== -1 || heardLower.indexOf("six hundred thirty four") !== -1 || heardLower.indexOf("six hundred and thirty four") !== -1 || heardLower.indexOf("six three four") !== -1 || heardLower.indexOf("six thirty four") !== -1) return "matched";
+                    return heardTokens.indexOf("six") !== -1 ? "close" : "missing";
+                }
+                if (clean === "musashi") {
+                    for (var i = 0; i < heardTokens.length; i++) {
+                        if (heardTokens[i].indexOf("musa") !== -1 || levenshtein("musashi", heardTokens[i]) <= 2) return "matched";
+                        if (levenshtein("musashi", heardTokens[i]) <= 3) return "close";
+                    }
+                    return "missing";
+                }
+                for (var k = 0; k < heardTokens.length; k++) {
+                    if (heardTokens[k] === clean) return "matched";
+                    var d = levenshtein(clean, heardTokens[k]);
+                    if (clean.length > 3 && d <= 1) return "matched";
+                    if (clean.length > 4 && d <= 2) return "close";
+                }
+                return "missing";
+            }
+
+            function evaluateLocalFallback(target, heardText, passThreshold) {
+                var tokens = target.split(/\s+/).filter(Boolean);
+                var heardRaw = (heardText || "").trim();
+                var heardLower = heardRaw.toLowerCase().replace(/-/g, " ");
+                var heardTokens = heardLower.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+
+                if (heardTokens.length === 0) {
+                    return {
+                        score: 0, passed: false, modeLabel: "自我檢核模式",
+                        praise: "已錄音完成！請回放自己的聲音，給自己一個星星評分吧！",
+                        tip: "可以先按「示範朗讀」聽清楚節奏再錄一次。",
+                        heardText: "", wordChecks: [], selfCheckOnly: true
+                    };
+                }
+
+                var points = 0;
+                var checks = tokens.map(function (w) {
+                    var st = matchTokenStatus(w, heardLower, heardTokens);
+                    points += st === "matched" ? 1 : (st === "close" ? 0.7 : 0);
+                    return { word: w, status: st };
+                });
+                var score = Math.round((points / tokens.length) * 100);
+                var passed = score >= passThreshold;
+                return {
+                    score: score, passed: passed, modeLabel: "本機語音辨識比對模式",
+                    praise: score >= 90 ? "超級厲害！每個單字都唸得清晰又流暢！"
+                        : (passed ? "恭喜順利通關！你唸得很有自信，繼續保持！"
+                        : (score >= 60 ? "很棒的嘗試！大部分單字都唸對了，再挑戰一次一定過關！"
+                        : "給你大大掌聲！勇敢開口說英文就是最棒的第一步！")),
+                    tip: passed ? "可以試著關閉中文背誦，挑戰更自然的語調！" : "橘色單字可以多聽一次示範朗讀喔！",
+                    heardText: heardRaw, wordChecks: checks, selfCheckOnly: false
+                };
+            }
+
+            function applyFeedback(idx, resultObj) {
+                var passThreshold = (state.lesson && state.lesson.passScore) || 80;
+                // 釋放舊 ObjectURL
+                if (state.feedbacks[idx] && state.feedbacks[idx].audioUrl && state.feedbacks[idx].audioUrl !== resultObj.audioUrl) {
+                    try { URL.revokeObjectURL(state.feedbacks[idx].audioUrl); } catch (e) {}
+                }
+                state.feedbacks[idx] = resultObj;
+                var prev = state.bestRecords[idx] || { bestScore: 0, passed: false };
+                state.bestRecords[idx] = {
+                    bestScore: Math.max(prev.bestScore || 0, resultObj.score || 0),
+                    passed: Boolean(prev.passed || resultObj.score >= passThreshold)
+                };
+                if (state.lesson) saveLessonScores(state.lesson.id, state.bestRecords);
+                updateOverallProgress();
+                renderSentences();
+                if (resultObj.passed) showToast("🎉 第 " + (idx + 1) + " 句獲得 " + resultObj.score + "% 通關！");
+            }
+
+            function blobToBase64(blob) {
+                return new Promise(function (resolve, reject) {
+                    try {
+                        var r = new FileReader();
+                        r.onloadend = function () { resolve(String(r.result || "").split(",")[1] || ""); };
+                        r.onerror = reject;
+                        r.readAsDataURL(blob);
+                    } catch (e) { reject(e); }
+                });
+            }
+
+            async function evaluateRecording(idx, blob, audioUrl, transcript) {
+                state.analyzingIdx = idx;
+                renderSentences();
+                var item = state.lesson.sentences[idx];
+                var target = state.version === "corrected" ? (item.enCorrected || item.enOriginal) : (item.enOriginal || item.enCorrected);
+                var passThreshold = state.lesson.passScore || 80;
+
+                try {
+                    var key = getActiveApiKey();
+                    var base64Audio = await blobToBase64(blob);
+                    var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+                    var prompt = "你是一位溫柔鼓勵國小學生的英文老師。請聽學生錄音並比對目標句：" + target
+                        + "\n回傳純 JSON：{\"score\":0到100整數,\"heardText\":\"辨識英文\",\"praise\":\"溫暖正向繁體中文鼓勵\",\"tip\":\"具體進步小建議\",\"wordChecks\":[{\"word\":\"單字\",\"status\":\"matched|close|missing\"}]}";
+                    var res = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            contents: [{ role: "user", parts: [{ text: prompt }, { inlineData: { mimeType: cleanAudioMime(currentRecMime), data: base64Audio } }] }],
+                            generationConfig: { responseMimeType: "application/json" }
+                        })
+                    });
+                    if (!res.ok) throw new Error("API_ERR");
+                    var data = await res.json();
+                    var raw = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+                    var parsed = extractAndParseJson(raw);
+                    var sc = Math.max(0, Math.min(100, Math.round(Number(parsed.score) || 0)));
+                    state.analyzingIdx = null;
+                    applyFeedback(idx, {
+                        score: sc, passed: sc >= passThreshold, modeLabel: "AI 語音評分",
+                        praise: parsed.praise || "你唸得很棒，繼續保持！",
+                        tip: parsed.tip || "",
+                        heardText: parsed.heardText || transcript || "",
+                        wordChecks: Array.isArray(parsed.wordChecks) ? parsed.wordChecks : [],
+                        audioUrl: audioUrl, selfCheckOnly: false
+                    });
+                } catch (e) {
+                    state.analyzingIdx = null;
+                    var fb = evaluateLocalFallback(target, transcript, passThreshold);
+                    fb.audioUrl = audioUrl;
+                    applyFeedback(idx, fb);
+                }
+            }
+
+            function cleanupRec() {
+                clearInterval(recTimer);
+                try { if (speechRec) speechRec.stop(); } catch (e) {}
+                speechRec = null;
+                try { if (recStream) recStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+                recStream = null;
+            }
+
+            function stopRecording() {
+                try { if (mediaRecorder && mediaRecorder.state !== "inactive") { mediaRecorder.stop(); return; } } catch (e) {}
+                cleanupRec(); state.recordingIdx = null; renderSentences();
+            }
+
+            async function startRecording(idx) {
+                stopAllAudio();
+                $("mic-error-box").classList.add("hidden");
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    $("mic-error-text").textContent = "此瀏覽器不支援麥克風錄音，請使用新版 Chrome、Edge 或 Safari。";
+                    $("mic-error-box").classList.remove("hidden");
+                    return;
+                }
+                try { recStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+                catch (e) {
+                    $("mic-error-text").textContent = "無法開啟麥克風，請允許權限後再試一次。";
+                    $("mic-error-box").classList.remove("hidden");
+                    return;
+                }
+
+                recChunks = []; liveTranscript = ""; recStartMs = Date.now(); state.recordingIdx = idx;
+                currentRecMime = "";
+                try {
+                    if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported) {
+                        var candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+                        for (var i = 0; i < candidates.length; i++) {
+                            if (MediaRecorder.isTypeSupported(candidates[i])) { currentRecMime = candidates[i]; break; }
+                        }
+                    }
+                    mediaRecorder = currentRecMime ? new MediaRecorder(recStream, { mimeType: currentRecMime }) : new MediaRecorder(recStream);
+                } catch (e) {
+                    cleanupRec(); state.recordingIdx = null;
+                    $("mic-error-text").textContent = "無法啟動錄音器，請嘗試更換瀏覽器。";
+                    $("mic-error-box").classList.remove("hidden");
+                    renderSentences(); return;
+                }
+
+                mediaRecorder.ondataavailable = function (e) { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+                mediaRecorder.onstop = function () {
+                    var finalTr = liveTranscript;
+                    var blob = new Blob(recChunks, { type: cleanAudioMime(currentRecMime) });
+                    var url = "";
+                    try { url = URL.createObjectURL(blob); } catch (e) {}
+                    cleanupRec(); state.recordingIdx = null;
+                    evaluateRecording(idx, blob, url, finalTr);
+                };
+                try { mediaRecorder.start(); } catch (e) { cleanupRec(); state.recordingIdx = null; renderSentences(); return; }
+
+                try {
+                    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    if (SR) {
+                        speechRec = new SR();
+                        speechRec.lang = "en-US"; speechRec.continuous = true; speechRec.interimResults = true;
+                        speechRec.onresult = function (ev) {
+                            var s = "";
+                            for (var k = 0; k < ev.results.length; k++) s += ev.results[k][0].transcript + " ";
+                            liveTranscript = s.trim();
+                            var el = $("live-transcript-" + idx);
+                            if (el) el.textContent = liveTranscript;
+                        };
+                        speechRec.onerror = function () {};
+                        speechRec.start();
+                    }
+                } catch (e) { speechRec = null; }
+
+                renderSentences();
+                recTimer = setInterval(function () {
+                    var s = Math.floor((Date.now() - recStartMs) / 1000);
+                    var el = $("rec-timer-" + idx);
+                    if (el) el.textContent = "⏹ 停止並評分 (" + s + "s)";
+                }, 300);
+            }
+
+            // ===== 句表編輯器 =====
+            function openEditorModal() {
+                if (!state.lesson) return;
+                state.editorDraft = JSON.parse(JSON.stringify(state.lesson));
+                $("edit-title").value = state.editorDraft.title || "";
+                $("edit-student").value = state.editorDraft.studentName || "";
+                $("edit-pass-score").value = state.editorDraft.passScore || 80;
+                $("edit-theme-icon").value = state.editorDraft.themeIcon || "book";
+                renderEditorSentences();
+                $("editor-modal").classList.remove("hidden");
+            }
+
+            function renderEditorSentences() {
+                var box = $("editor-sentences-list"); box.textContent = "";
+                var list = state.editorDraft.sentences;
+                list.forEach(function (s, idx) {
+                    var card = document.createElement("div"); card.className = "editor-sentence-item";
+                    var head = document.createElement("div"); head.className = "editor-sentence-head";
+                    var title = document.createElement("span"); title.textContent = "第 " + (idx + 1) + " 句";
+                    var btns = document.createElement("div"); btns.style.cssText = "display:flex;gap:4px;";
+                    var up = document.createElement("button"); up.type = "button"; up.className = "btn btn-outline btn-sm"; up.textContent = "↑"; up.disabled = idx === 0;
+                    up.addEventListener("click", function () { var t = list[idx - 1]; list[idx - 1] = list[idx]; list[idx] = t; renderEditorSentences(); });
+                    var dn = document.createElement("button"); dn.type = "button"; dn.className = "btn btn-outline btn-sm"; dn.textContent = "↓"; dn.disabled = idx === list.length - 1;
+                    dn.addEventListener("click", function () { var t = list[idx + 1]; list[idx + 1] = list[idx]; list[idx] = t; renderEditorSentences(); });
+                    var dl = document.createElement("button"); dl.type = "button"; dl.className = "btn btn-danger btn-sm"; dl.textContent = "刪除"; dl.disabled = list.length <= 1;
+                    dl.addEventListener("click", function () { list.splice(idx, 1); renderEditorSentences(); });
+                    btns.appendChild(up); btns.appendChild(dn); btns.appendChild(dl);
+                    head.appendChild(title); head.appendChild(btns); card.appendChild(head);
+
+                    function addF(label, key) {
+                        var row = document.createElement("div"); row.className = "field-row";
+                        var l = document.createElement("label"); l.className = "field-label"; l.textContent = label;
+                        var inp = document.createElement("input"); inp.type = "text"; inp.value = s[key] || "";
+                        inp.addEventListener("input", function (e) { s[key] = e.target.value; });
+                        row.appendChild(l); row.appendChild(inp); card.appendChild(row);
+                    }
+                    addF("中文句意", "zh"); addF("校訂英文", "enCorrected"); addF("原稿英文", "enOriginal"); addF("校訂提示", "note");
+                    box.appendChild(card);
+                });
+            }
+
+            // ===== 安全打包下載獨立離線 HTML（無未跳脫 script 結尾、無 API 金鑰） =====
+            function safeJsonForHtmlScript(obj) {
+                return JSON.stringify(obj)
+                    .replace(/</g, "\\u003c")
+                    .replace(/>/g, "\\u003e")
+                    .replace(/\u2028/g, "\\u2028")
+                    .replace(/\u2029/g, "\\u2029");
+            }
+
+            function buildStandaloneHtml(lesson) {
+                var embeddedData = {
+                    lesson: lesson,
+                    svg: getThemeSvgMarkup(lesson.themeIcon || "book")
+                };
+                var jsonPayload = safeJsonForHtmlScript(embeddedData);
+                var safeTitle = String(lesson.title || "英文朗讀練習").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                var scrOpen = "<scr" + "ipt>";
+                var scrClose = "</scr" + "ipt>";
+
+                var parts = [
+                    '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">',
+                    '<title>' + safeTitle + '</title>',
+                    '<style>',
+                    ':root{--p:#0284c7;--ps:#e0f2fe;--m:#10b981;--ms:#d1fae5;--mb:#6ee7b7;--a:#f59e0b;--as:#fef3c7;--ab:#fde68a;--r:#ef4444;--t:#0f172a;--tm:#334155;--tl:#64748b;--cb:#bae6fd}',
+                    '*{box-sizing:border-box}body{margin:0;padding:16px 12px 48px;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#dff2ff,#f0f9ff 45%,#f8fafc);color:var(--t);min-height:100vh}',
+                    '.c{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}',
+                    '.hero{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border-radius:22px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}',
+                    '.hero h1{margin:0;font-size:1.5rem}.badge{display:inline-block;margin-top:8px;margin-right:6px;background:rgba(255,255,255,.94);color:#0369a1;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px}',
+                    '.panel,.card{background:#fff;border:2px solid var(--cb);border-radius:18px;padding:16px 18px}.card.passed{border-color:var(--mb)}.card.playing{border-color:var(--p);background:#f8fcff}',
+                    '.track{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;position:relative}.fill{height:100%;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .4s}',
+                    '.btn{font-family:inherit;cursor:pointer;border:none;border-radius:11px;padding:8px 13px;font-size:.88rem;font-weight:800}.bp{background:var(--p);color:#fff}.bm{background:var(--m);color:#fff}.br{background:var(--r);color:#fff}.bo{background:#fff;color:var(--tm);border:1.5px solid #cbd5e1}',
+                    '.en{font-size:1.28rem;font-weight:800;margin:8px 0 4px}.zh{font-size:1rem;color:var(--tm);margin:0}.note{margin-top:8px;background:#fef9c3;border:1px solid #fde047;color:#854d0e;padding:7px 10px;border-radius:10px;font-size:.85rem}',
+                    '.acts{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}.num{width:34px;height:34px;border-radius:50%;background:var(--ps);color:#0369a1;font-weight:900;display:inline-flex;align-items:center;justify-content:center}.card.passed .num{background:var(--m);color:#fff}',
+                    '.fb{margin-top:12px;border-radius:12px;padding:12px;background:#fffbeb;border:2px solid var(--ab)}.fb.ok{background:#ecfdf5;border-color:var(--mb)}',
+                    '.chip{display:inline-block;padding:2px 8px;border-radius:7px;font-size:.82rem;font-weight:700;margin:2px}.matched{background:#d1fae5;color:#065f46}.close{background:#fef3c7;color:#92400e}.missing{background:#ffedd5;color:#9a3412}',
+                    '#cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;display:none}',
+                    '@media(max-width:600px){.hero{flex-direction:column;text-align:center}}',
+                    '</style></head><body><div class="c">',
+                    '<header class="hero"><div><h1 id="h-title"></h1><div id="h-badges"></div></div><div id="h-svg"></div></header>',
+                    '<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><strong id="p-text"></strong><button id="clr-btn" class="btn bo" type="button">清除紀錄</button></div><div class="track"><div id="p-fill" class="fill" style="width:0%"></div></div><div id="all-ok" style="display:none;margin-top:10px;text-align:center;font-weight:900;color:#065f46;background:#d1fae5;padding:10px;border-radius:12px">🎉 太棒了！全部通關囉！</div></section>',
+                    '<section class="panel" style="display:flex;flex-wrap:wrap;gap:8px"><button id="play-all" class="btn bp" type="button">▶ 連播全部</button><button id="stop-all" class="btn br" type="button">■ 停止</button><button id="tog-zh" class="btn bo" type="button">隱藏中文</button><button id="tog-ver" class="btn bo" type="button">切換原稿/校訂</button><select id="rate-sel" class="btn bo"><option value="0.7">0.7x</option><option value="0.85">0.85x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option></select></section>',
+                    '<div id="list" style="display:flex;flex-direction:column;gap:14px"></div></div><canvas id="cf"></canvas>',
+                    '<script id="embedded-data" type="application/json">' + jsonPayload + scrClose,
+                    scrOpen,
+                    '(function(){var D=JSON.parse(document.getElementById("embedded-data").textContent),L=D.lesson,K="standalone_"+L.id,S={},F={},showZh=true,ver="corrected",rate=1,pIdx=null,recIdx=null,mr=null,sr=null,chunks=[],live="",stream=null,done=false,sid=0,ut=null;',
+                    'try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){S={}}function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}',
+                    'function el(t,c,tx){var e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e}',
+                    'document.getElementById("h-title").textContent=L.title;document.getElementById("h-svg").innerHTML=D.svg;var hb=document.getElementById("h-badges");if(L.studentName)hb.appendChild(el("span","badge",L.studentName));hb.appendChild(el("span","badge","目標 "+L.passScore+"% 通關"));',
+                    'function cf(){var cv=document.getElementById("cf");if(!cv||!cv.getContext)return;cv.width=innerWidth;cv.height=innerHeight;cv.style.display="block";var x=cv.getContext("2d"),cs=["#38bdf8","#fbbf24","#10b981","#fb7185"],ps=[];for(var i=0;i<50;i++)ps.push({x:Math.random()*cv.width,y:-10,vy:3+Math.random()*3,c:cs[i%4]});var t0=Date.now();(function lp(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(function(p){p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,8,12)});if(Date.now()-t0<3200)requestAnimationFrame(lp);else cv.style.display="none"})()}',
+                    'function upP(){var n=L.sentences.length,p=0;for(var i=0;i<n;i++)if(S[i]&&S[i].p)p++;document.getElementById("p-text").textContent="口說通關進度：已通過 "+p+" / "+n+" 句";document.getElementById("p-fill").style.width=(n?p/n*100:0)+"%";var ao=document.getElementById("all-ok");if(n&&p===n){ao.style.display="block";if(!done){done=true;cf()}}else ao.style.display="none"}',
+                    'function speak(i,cb){var my=++sid;try{speechSynthesis.cancel()}catch(e){}pIdx=i;render();setTimeout(function(){if(my!==sid)return;try{var it=L.sentences[i];var u=new SpeechSynthesisUtterance(ver==="corrected"?it.enCorrected:it.enOriginal);u.lang="en-US";u.rate=rate;u.onend=function(){if(my!==sid)return;ut=null;if(cb)cb();else{pIdx=null;render()}};ut=u;speechSynthesis.speak(u)}catch(e){}},80)}',
+                    'function lev(a,b){var m=a.length,n=b.length,d=[];for(var i=0;i<=m;i++)d[i]=[i];for(var j=0;j<=n;j++)d[0][j]=j;for(var r=1;r<=m;r++)for(var c=1;c<=n;c++)d[r][c]=Math.min(d[r-1][c]+1,d[r][c-1]+1,d[r-1][c-1]+(a[r-1]===b[c-1]?0:1));return d[m][n]}',
+                    'function evalT(i,tx,u){var it=L.sentences[i],tg=ver==="corrected"?it.enCorrected:it.enOriginal,toks=tg.split(/\\s+/).filter(Boolean),hl=(tx||"").toLowerCase().replace(/-/g," "),ht=hl.replace(/[^a-z0-9\\s]/g," ").split(/\\s+/).filter(Boolean);if(!ht.length){F[i]={s:0,p:false,m:"請回放錄音並拖曳滑桿自我評分：",u:u,sc:true,w:[]};render();return}var pt=0,ws=toks.map(function(w){var cl=w.toLowerCase().replace(/[^a-z0-9]/g,""),st="missing";if(!cl)st="matched";else if(cl==="634"&&(hl.indexOf("634")!==-1||hl.indexOf("thirty four")!==-1))st="matched";else{for(var k=0;k<ht.length;k++){if(ht[k]===cl||lev(cl,ht[k])<=(cl.length>3?1:0)){st="matched";break}if(cl.length>4&&lev(cl,ht[k])<=2)st="close"}}pt+=st==="matched"?1:st==="close"?.7:0;return{w:w,st:st}});var sc=Math.round(pt/toks.length*100),pa=sc>=L.passScore;F[i]={s:sc,p:pa,m:pa?"太棒了！恭喜通過！":"加油！再挑戰一次就能達標！",u:u,w:ws,sc:false};var pr=S[i]||{b:0,p:false};S[i]={b:Math.max(pr.b,sc),p:pr.p||pa};sv();upP();render()}',
+                    'async function rec(i){sid++;try{speechSynthesis.cancel()}catch(e){}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return}chunks=[];live="";recIdx=i;mr=new MediaRecorder(stream);mr.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};mr.onstop=function(){var u=URL.createObjectURL(new Blob(chunks));try{if(sr)sr.stop()}catch(e){}try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}recIdx=null;evalT(i,live,u)};mr.start();try{var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){sr=new SR();sr.lang="en-US";sr.continuous=true;sr.interimResults=true;sr.onresult=function(ev){var s="";for(var k=0;k<ev.results.length;k++)s+=ev.results[k][0].transcript+" ";live=s.trim()};sr.start()}}catch(e){}render()}',
+                    'function render(){var box=document.getElementById("list");box.textContent="";L.sentences.forEach(function(it,i){var b=S[i],f=F[i],c=el("div","card"+(b&&b.p?" passed":"")+(pIdx===i?" playing":""));var top=el("div");top.style.cssText="display:flex;justify-content:space-between;align-items:center";top.appendChild(el("span","num",b&&b.p?"✓":String(i+1)));top.appendChild(el("span","",b&&b.b?"最高分 "+b.b+"%":"目標 "+L.passScore+"%"));c.appendChild(top);c.appendChild(el("p","en",ver==="corrected"?it.enCorrected:it.enOriginal));if(showZh&&it.zh)c.appendChild(el("p","zh",it.zh));if(it.note&&ver==="corrected")c.appendChild(el("div","note","💡 "+it.note));var acts=el("div","acts");var pb=el("button","btn bp","🔊 示範朗讀");pb.onclick=function(){speak(i)};acts.appendChild(pb);var rb=el("button","btn "+(recIdx===i?"br":"bm"),recIdx===i?"⏹ 停止並評分":"🎤 學生口說");rb.onclick=function(){if(recIdx===i&&mr)mr.stop();else rec(i)};acts.appendChild(rb);c.appendChild(acts);if(f&&recIdx!==i){var fb=el("div","fb"+(f.p?" ok":""));fb.appendChild(el("strong","",f.s+"% — "+f.m));if(f.w&&f.w.length){var wd=el("div");f.w.forEach(function(x){wd.appendChild(el("span","chip "+x.st,x.w))});fb.appendChild(wd)}if(f.u){var au=document.createElement("audio");au.controls=true;au.src=f.u;au.style.cssText="width:100%;margin-top:6px";fb.appendChild(au)}if(f.sc){var srw=el("div");srw.style.cssText="display:flex;gap:8px;align-items:center;margin-top:8px";var sl=document.createElement("input");sl.type="range";sl.min="0";sl.max="100";sl.step="5";sl.value="80";var vl=el("strong","","80%");sl.oninput=function(){vl.textContent=sl.value+"%"};var ab=el("button","btn bp","套用評分");ab.onclick=function(){var sc=Number(sl.value),pa=sc>=L.passScore,pr=S[i]||{b:0,p:false};S[i]={b:Math.max(pr.b,sc),p:pr.p||pa};sv();F[i]={s:sc,p:pa,m:pa?"太棒了！順利通關！":"再試一次會更棒！",u:f.u,w:[],sc:false};upP();render()};srw.appendChild(sl);srw.appendChild(vl);srw.appendChild(ab);fb.appendChild(srw)}c.appendChild(fb)}box.appendChild(c)})}',
+                    'document.getElementById("play-all").onclick=function(){var k=0;function nx(){if(k>=L.sentences.length){pIdx=null;render();return}speak(k++,function(){setTimeout(nx,1500)})}nx()};',
+                    'document.getElementById("stop-all").onclick=function(){sid++;try{speechSynthesis.cancel()}catch(e){}pIdx=null;render()};',
+                    'document.getElementById("tog-zh").onclick=function(e){showZh=!showZh;e.target.textContent=showZh?"隱藏中文":"顯示中文";render()};',
+                    'document.getElementById("tog-ver").onclick=function(){ver=ver==="corrected"?"original":"corrected";render()};',
+                    'document.getElementById("rate-sel").onchange=function(e){rate=Number(e.target.value)||1};',
+                    'var cc=false;document.getElementById("clr-btn").onclick=function(e){if(!cc){cc=true;e.target.textContent="確定清除？";setTimeout(function(){cc=false;e.target.textContent="清除紀錄"},3000)}else{S={};F={};done=false;sv();upP();render();e.target.textContent="清除紀錄";cc=false}};',
+                    'upP();render();})();',
+                    scrClose + '</body></html>'
+                ];
+                return parts.join("");
+            }
+
+            // ===== 綁定事件 =====
+            $("nav-generator-btn").addEventListener("click", function () { switchView("generator"); });
+            $("nav-practice-btn").addEventListener("click", function () { if (state.lesson) switchView("practice"); });
+            $("back-to-gen-btn").addEventListener("click", function () { switchView("generator"); });
+
+            // 自訂 API Key 摺疊設定
+            $("api-key-toggle").addEventListener("click", function () {
+                var body = $("api-key-body");
+                var expanded = !body.classList.contains("hidden");
+                body.classList.toggle("hidden");
+                $("api-key-toggle").setAttribute("aria-expanded", String(!expanded));
+            });
+            $("api-key-save-btn").addEventListener("click", function () {
+                var v = $("api-key-input").value.trim();
+                try { window.localStorage.setItem(USER_KEY_STORAGE, v); } catch (e) {}
+                refreshApiKeyStatusUI();
+                showToast(v ? "已儲存自訂 Gemini API Key" : "已清除自訂金鑰");
+            });
+            $("api-key-clear-btn").addEventListener("click", function () {
+                try { window.localStorage.removeItem(USER_KEY_STORAGE); } catch (e) {}
+                refreshApiKeyStatusUI();
+                showToast("已清除自訂金鑰");
+            });
+
+            // 圖片上傳與拍照
+            $("choose-file-btn").addEventListener("click", function () { $("file-input").click(); });
+            $("system-camera-btn").addEventListener("click", function () { $("camera-input").click(); });
+            $("live-camera-btn").addEventListener("click", openLiveCameraModal);
+            $("close-camera-modal-btn").addEventListener("click", closeLiveCameraModal);
+            $("capture-photo-btn").addEventListener("click", captureFromLiveVideo);
+            $("camera-fallback-sys-btn").addEventListener("click", function () { closeLiveCameraModal(); $("camera-input").click(); });
+
+            $("file-input").addEventListener("change", function (e) { if (e.target.files[0]) handleImageFile(e.target.files[0]); e.target.value = ""; });
+            $("camera-input").addEventListener("change", function (e) { if (e.target.files[0]) handleImageFile(e.target.files[0]); e.target.value = ""; });
+
+            var dz = $("dropzone");
+            dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("dragover"); });
+            dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+            dz.addEventListener("drop", function (e) {
+                e.preventDefault(); dz.classList.remove("dragover");
+                if (e.dataTransfer && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+            });
+
+            $("rotate-img-btn").addEventListener("click", rotatePreview90);
+            $("clear-img-btn").addEventListener("click", function () {
+                state.previewDataUrl = "";
+                $("preview-section").classList.add("hidden");
+                $("generator-error-box").classList.add("hidden");
+            });
+
+            $("analyze-btn").addEventListener("click", analyzePhotoWithGemini);
+            $("cancel-analyze-btn").addEventListener("click", function () { if (analyzeAbortCtrl) analyzeAbortCtrl.abort(); });
+            $("error-retry-btn").addEventListener("click", analyzePhotoWithGemini);
+            $("error-manual-btn").addEventListener("click", function () { $("manual-panel").classList.remove("hidden"); $("manual-text-input").focus(); });
+
+            $("load-example-btn").addEventListener("click", function () {
+                upsertHistory(EXAMPLE_LESSON);
+                openLesson(EXAMPLE_LESSON);
+                showToast("已載入「東京晴空塔（5 句）」範例！");
+            });
+
+            $("toggle-manual-btn").addEventListener("click", function () {
+                var p = $("manual-panel");
+                p.classList.toggle("hidden");
+                $("toggle-manual-btn").textContent = p.classList.contains("hidden") ? "展開手動輸入區" : "收合手動輸入區";
+            });
+
+            // 手動貼上文字解析：支援 (a) 中文 | 英文，(b) 交替兩行
+            $("manual-create-btn").addEventListener("click", function () {
+                var raw = $("manual-text-input").value.trim();
+                var errEl = $("manual-error-text");
+                errEl.classList.add("hidden");
+                if (!raw) {
+                    errEl.textContent = "請先貼上至少一句中英文內容喔！";
+                    errEl.classList.remove("hidden");
+                    return;
+                }
+                var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+                var sents = [];
+                var hasPipe = lines.some(function (l) { return l.indexOf("|") !== -1; });
+                if (hasPipe) {
+                    lines.forEach(function (l) {
+                        var ps = l.split("|");
+                        var p0 = (ps[0] || "").trim();
+                        var p1 = (ps[1] || "").trim();
+                        if (p0 && p1) sents.push({ zh: p0, enOriginal: p1, enCorrected: p1, note: "" });
+                    });
+                } else {
+                    for (var i = 0; i < lines.length; i += 2) {
+                        var zh = lines[i] || "";
+                        var en = lines[i + 1] || "";
+                        if (zh && en) sents.push({ zh: zh, enOriginal: en, enCorrected: en, note: "" });
+                    }
+                }
+                if (sents.length === 0) {
+                    errEl.textContent = "格式無法辨識：請使用「中文 | 英文」或「一行中文、一行英文」交替輸入，避免產生空白句子。";
+                    errEl.classList.remove("hidden");
+                    return;
+                }
+                var newLesson = {
+                    id: "manual-" + Date.now(),
+                    title: $("manual-title-input").value.trim() || "我的英文朗讀練習",
+                    studentName: $("manual-student-input").value.trim(),
+                    themeIcon: "book",
+                    passScore: Math.max(50, Math.min(100, Number($("opt-pass-score").value) || 80)),
+                    createdAt: new Date().toLocaleString("zh-TW", { hour12: false }),
+                    sentences: sents
+                };
+                upsertHistory(newLesson);
+                openLesson(newLesson);
+                showToast("已建立手動練習網站！");
+            });
+
+            // 確認與重新命名 Modal
+            $("confirm-cancel-btn").addEventListener("click", closeConfirmModal);
+            $("confirm-ok-btn").addEventListener("click", function () {
+                var cb = confirmCallback;
+                closeConfirmModal();
+                if (cb) cb();
+            });
+            $("rename-cancel-btn").addEventListener("click", function () { $("rename-modal").classList.add("hidden"); });
+            $("rename-save-btn").addEventListener("click", function () {
+                var newName = $("rename-input").value.trim();
+                if (!newName) { showToast("名稱不能空白喔"); return; }
+                for (var i = 0; i < state.history.length; i++) {
+                    if (state.history[i].id === state.renameTargetId) {
+                        state.history[i].title = newName;
+                        if (state.lesson && state.lesson.id === state.renameTargetId) {
+                            state.lesson.title = newName;
+                            updatePracticeHeader();
+                        }
+                        break;
+                    }
+                }
+                saveHistory();
+                renderHistory();
+                $("rename-modal").classList.add("hidden");
+                showToast("已重新命名");
+            });
+
+            // 畫面 B 按鈕
+            $("open-editor-btn").addEventListener("click", openEditorModal);
+            $("close-editor-btn").addEventListener("click", function () { $("editor-modal").classList.add("hidden"); });
+            $("cancel-editor-btn").addEventListener("click", function () { $("editor-modal").classList.add("hidden"); });
+            $("add-sentence-btn").addEventListener("click", function () {
+                state.editorDraft.sentences.push({ zh: "", enOriginal: "", enCorrected: "", note: "" });
+                renderEditorSentences();
+            });
+            $("save-editor-btn").addEventListener("click", function () {
+                state.editorDraft.title = $("edit-title").value.trim() || "英文朗讀練習";
+                state.editorDraft.studentName = $("edit-student").value.trim();
+                state.editorDraft.passScore = Math.max(50, Math.min(100, Number($("edit-pass-score").value) || 80));
+                state.editorDraft.themeIcon = $("edit-theme-icon").value || "book";
+                state.lesson = state.editorDraft;
+                upsertHistory(state.lesson);
+                updatePracticeHeader();
+                renderSentences();
+                updateOverallProgress();
+                $("editor-modal").classList.add("hidden");
+                showToast("已儲存修改並更新網站！");
+            });
+
+            $("download-html-btn").addEventListener("click", function () {
+                if (!state.lesson) return;
+                try {
+                    var html = buildStandaloneHtml(state.lesson);
+                    var blob = new Blob(["\uFEFF" + html], { type: "text/html;charset=utf-8" });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement("a");
+                    a.href = url;
+                    a.download = (state.lesson.title || "英文朗讀練習").replace(/[\\/:*?"<>|]/g, "_") + ".html";
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                    showToast("💾 已下載獨立練習網站 (.html)！");
+                } catch (e) { showToast("下載失敗，請稍後再試"); }
+            });
+
+            function buildPlainText() {
+                var lines = [state.lesson.title + (state.lesson.studentName ? "（" + state.lesson.studentName + "）" : ""), ""];
+                state.lesson.sentences.forEach(function (s, idx) {
+                    var en = state.version === "corrected" ? (s.enCorrected || s.enOriginal) : (s.enOriginal || s.enCorrected);
+                    lines.push((idx + 1) + ". " + en);
+                    if (s.zh) lines.push("   " + s.zh);
+                });
+                return lines.join("\n");
+            }
+
+            $("copy-all-text-btn").addEventListener("click", function () { if (state.lesson) copyTextSafe(buildPlainText(), "已複製全部文本！"); });
+            $("download-txt-btn").addEventListener("click", function () {
+                if (!state.lesson) return;
+                try {
+                    var blob = new Blob(["\uFEFF" + buildPlainText().replace(/\n/g, "\r\n")], { type: "text/plain;charset=utf-8" });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement("a");
+                    a.href = url; a.download = (state.lesson.title || "英文朗讀練習").replace(/[\\/:*?"<>|]/g, "_") + ".txt";
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                    showToast("已下載 TXT 文本（UTF-8 BOM）！");
+                } catch (e) { showToast("下載失敗"); }
+            });
+
+            $("play-all-btn").addEventListener("click", function () { state.loopIdx = null; state.isPlayingAll = true; playAllFrom(0); });
+            $("stop-all-btn").addEventListener("click", stopAllAudio);
+            $("pause-select").addEventListener("change", function (e) { state.pauseMs = Number(e.target.value) || 2000; });
+            $("mode-corrected-btn").addEventListener("click", function () { state.version = "corrected"; updatePracticeHeader(); renderSentences(); });
+            $("mode-original-btn").addEventListener("click", function () { state.version = "original"; updatePracticeHeader(); renderSentences(); });
+            $("voice-select").addEventListener("change", function (e) { state.selectedVoiceURI = e.target.value; });
+            $("toggle-zh-btn").addEventListener("click", function () {
+                state.showZh = !state.showZh;
+                $("toggle-zh-btn").textContent = state.showZh ? "隱藏中文" : "顯示中文";
+                renderSentences();
+            });
+
+            var rateBtns = document.querySelectorAll(".rate-btn");
+            for (var rb = 0; rb < rateBtns.length; rb++) {
+                rateBtns[rb].addEventListener("click", function (e) {
+                    state.rate = Number(e.currentTarget.getAttribute("data-rate")) || 1.0;
+                    for (var k = 0; k < rateBtns.length; k++) rateBtns[k].classList.remove("active");
+                    e.currentTarget.classList.add("active");
+                    showToast("語速已設為 " + state.rate + "x");
+                });
+            }
+
+            $("clear-lesson-btn").addEventListener("click", function () {
+                if (!state.lesson) return;
+                openConfirmModal("清除口說紀錄", "確定要清除「" + state.lesson.title + "」的所有最高分與通關紀錄嗎？", function () {
+                    state.bestRecords = {};
+                    state.feedbacks = {};
+                    state.hasCelebrated = false;
+                    saveLessonScores(state.lesson.id, {});
+                    updateOverallProgress();
+                    renderSentences();
+                    showToast("已清除本課所有紀錄");
+                });
+            });
+
+            $("close-mic-error-btn").addEventListener("click", function () { $("mic-error-box").classList.add("hidden"); });
+
+            // 初始化
+            refreshApiKeyStatusUI();
+            loadHistory();
+            renderHistory();
+            try {
+                loadVoices();
+                if (window.speechSynthesis && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+                    window.speechSynthesis.onvoiceschanged = loadVoices;
+                }
+            } catch (e) {}
+        })();
+    </script>
+</body>
+</html>
